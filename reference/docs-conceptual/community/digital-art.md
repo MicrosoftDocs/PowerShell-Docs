@@ -1,7 +1,7 @@
 ---
-author: sdwheeler
+author: mgreenegit
 description: Download PowerShell related artwork and posters
-ms.author: sewhee
+ms.author: migreene
 ms.date: 03/30/2025
 title: PowerShell Digital Art
 ---

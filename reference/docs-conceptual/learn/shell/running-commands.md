@@ -40,9 +40,9 @@ as you would in `bash` or `cmd.exe`. The following example shows running the `gr
 `bash` on Ubuntu Linux.
 
 ```bash
-sdwheeler@circumflex:~$ grep sdwheeler /etc/passwd
-sdwheeler:x:1000:1000:,,,:/home/sdwheeler:/bin/bash
-sdwheeler@circumflex:~$ pwsh
+mgreenegit@circumflex:~$ grep mgreenegit /etc/passwd
+mgreenegit:x:1000:1000:,,,:/home/mgreenegit:/bin/bash
+mgreenegit@circumflex:~$ pwsh
 PowerShell 7.2.6
 Copyright (c) Microsoft Corporation.
 
@@ -53,8 +53,8 @@ Type 'help' to get help.
 After starting PowerShell on Ubuntu, you can run the same command from the PowerShell command line:
 
 ```powershell
-PS /home/sdwheeler> grep sdwheeler /etc/passwd
-sdwheeler:x:1000:1000:,,,:/home/sdwheeler:/bin/bash
+PS /home/mgreenegit> grep mgreenegit /etc/passwd
+mgreenegit:x:1000:1000:,,,:/home/mgreenegit:/bin/bash
 ```
 
 ### Passing arguments to native commands

@@ -9,8 +9,8 @@ metadata:
     A collection of examples walks through scenarios for administering systems with PowerShell.
     NOTE: Most of these examples only work on Windows.
   ms.topic: landing-page
-  author: sdwheeler
-  ms.author: sewhee
+  author: mgreenegit
+  ms.author: migreene
   ms.date: 12/08/2022
 
 # linkListType: architecture | concept | deploy | download | get-started | how-to-guide | learn |

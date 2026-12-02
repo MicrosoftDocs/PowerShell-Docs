@@ -230,11 +230,11 @@ scripters
 Sddl
 SDII
 SDKs
-sdwheeler
+mgreenegit
 secretmanagement
 secretstore
 setext
-sewhee
+migreene
 SIEM
 SLES
 Snapin
