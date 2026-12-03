@@ -1,6 +1,6 @@
 ---
 description: Scripting for Performance in PowerShell
-ms.date: 01/21/2026
+ms.date: 12/03/2026
 title: PowerShell scripting performance considerations
 ---
 
@@ -611,6 +611,51 @@ CollectionSize Test                   TotalMilliseconds RelativeSpeed
         102400 Wrapped in a function            1155.57 6.45x
 ```
 
+## Consider iterative traversal for deeply nested trees
+
+Traversing a tree with a recursive function calls the function once for each node. For large
+trees, consider using a loop with a [`Stack<T>`][22] to keep track of the remaining nodes.
+This avoids the overhead of repeated function calls and keeps the traversal from adding a call
+frame for each level of the tree. Measure both approaches with representative data before changing
+your code.
+
+For example, this loop visits a tree of objects with **Name** and **Children** properties:
+
+```powershell
+$tree = [pscustomobject]@{
+    Name = 'root'
+    Children = @(
+        [pscustomobject]@{
+            Name = 'branch'
+            Children = @([pscustomobject]@{ Name = 'leaf'; Children = @() })
+        }
+        [pscustomobject]@{ Name = 'sibling'; Children = @() }
+    )
+}
+
+$pending = [System.Collections.Generic.Stack[object]]::new()
+$pending.Push($tree)
+while ($pending.Count -gt 0) {
+    $node = $pending.Pop()
+    $node.Name
+    for ($index = $node.Children.Count - 1; $index -ge 0; $index--) {
+        $pending.Push($node.Children[$index])
+    }
+}
+```
+
+```Output
+root
+branch
+leaf
+sibling
+```
+
+A stack returns the most recently added item first. Pushing children in reverse order preserves
+the order of a recursive depth-first traversal that visits each node before its children. This
+example assumes that the input is a tree; graphs with cycles require tracking visited nodes to
+avoid visiting them repeatedly.
+
 ## Avoid wrapping cmdlet pipelines
 
 Most cmdlets are implemented for the pipeline, which is a sequential syntax and process. For
@@ -985,3 +1030,4 @@ Iterations Test                                 TotalMilliseconds RelativeSpeed
 [19]: xref:System.String
 [20]: xref:System.Text.StringBuilder
 [21]: xref:System.Void
+[22]: xref:System.Collections.Generic.Stack%601
