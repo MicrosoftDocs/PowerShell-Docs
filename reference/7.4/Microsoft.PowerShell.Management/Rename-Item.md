@@ -203,6 +203,10 @@ multiple files, use the `-replace` operator in a regular expression. For more in
 `-replace` operator, see
 [about_Comparison_Operators](../Microsoft.PowerShell.Core/About/about_Comparison_Operators.md).
 
+**NewName** accepts input from the pipeline by property name, so you can also pass a scriptblock.
+The scriptblock runs once for each piped object, and `$_` represents that object. For an example,
+see Example 4.
+
 ```yaml
 Type: System.String
 Parameter Sets: (All)
