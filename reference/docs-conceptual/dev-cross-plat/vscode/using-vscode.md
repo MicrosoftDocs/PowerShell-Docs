@@ -31,10 +31,9 @@ macOS, and Linux, see the following links:
 For traditional Windows PowerShell workloads, see [Installing Windows PowerShell][07].
 
 > [!IMPORTANT]
-> The [Windows PowerShell ISE][08] is still available for Windows. However, it's no longer in
-> active feature development. The ISE only works with PowerShell 5.1 and older. As a component of
-> Windows, it continues to be officially supported for security and high-priority servicing fixes.
-> we've no plans to remove the ISE from Windows.
+> The Windows PowerShell ISE depends on Windows PowerShell 5.1 and doesn't work with PowerShell 7.
+> See [Windows PowerShell ISE support][08] for the current support status and the Windows PowerShell
+> 5.1 deprecation timeline.
 
 ## Install VS Code and the PowerShell Extension
 
@@ -329,7 +328,7 @@ If you're interested in contributing, Pull Requests are greatly appreciated. Fol
 [05]: ../../install/Installing-PowerShell-on-macOS.md
 [06]: ../../install/Installing-PowerShell-on-Windows.md
 [07]: ../../install/Installing-Windows-PowerShell.md
-[08]: ../../windows-powershell/ise/Introducing-the-Windows-PowerShell-ISE.md
+[08]: ../../windows-powershell/ise/Introducing-the-Windows-PowerShell-ISE.md#support
 [09]: https://code.visualstudio.com/Docs/setup/setup-overview
 [10]: https://code.visualstudio.com/docs/setup/windows
 [11]: https://code.visualstudio.com/docs/setup/mac
