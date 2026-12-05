@@ -287,9 +287,13 @@ autoloads our command whenever we need it.
 
 ### Create a project from the PowerShell Standard module template
 
-With the .NET SDK installed, you can use the `psmodule` template to create a project that references
-the PowerShell Standard Library and includes a sample cmdlet. Run these commands in a new directory
-named for your module, with `$module` set to that name.
+This alternative uses the `dotnet new install` syntax, which requires the .NET 7 SDK or later.
+Create an empty directory named for your module outside the earlier `src` directory so its
+`global.json` can't select SDK 2.1.0. From the new directory, use `dotnet --version` to confirm the
+selected SDK version and set `$module` to the directory name.
+
+The `psmodule` template creates a project that references the PowerShell Standard Library and
+includes a sample cmdlet.
 
 ```powershell
 dotnet new install Microsoft.PowerShell.Standard.Module.Template
