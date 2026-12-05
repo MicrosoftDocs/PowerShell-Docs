@@ -21,9 +21,11 @@ ISE is supported in all supported versions of Windows PowerShell up to and inclu
 PowerShell V5.1.
 
 > [!NOTE]
-> The PowerShell ISE is no longer in active feature development. As a shipping component of Windows,
-> it continues to be officially supported for security and high-priority servicing fixes. We
-> currently have no plans to remove the ISE from Windows.
+> The PowerShell ISE is no longer in active feature development and depends on Windows PowerShell
+> 5.1. Windows PowerShell 5.1 is deprecated and remains supported according to the lifecycle of
+> each Windows version. Microsoft has announced plans to remove Windows PowerShell 5.1 from a
+> future version of Windows. See [Windows PowerShell 5.1 deprecation][03] for the runtime timeline.
+> That announcement doesn't specify a separate removal date for the ISE.
 >
 > There is no support for the ISE in PowerShell v6 and beyond. Users looking for replacement for the
 > ISE should use [Visual Studio Code][01] with the [PowerShell Extension][02].
@@ -56,4 +58,5 @@ the `Get-Help` cmdlet.
 <!-- link references -->
 [01]: https://code.visualstudio.com/
 [02]: https://marketplace.visualstudio.com/items?itemName=ms-vscode.PowerShell
+[03]: https://support.microsoft.com/en-us/servicing/os/windows/docs/2026/11/kb5137172-windows-powershell-5-1-deprecation
 
