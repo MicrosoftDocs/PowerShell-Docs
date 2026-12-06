@@ -7,8 +7,9 @@ metadata:
 
 title: Microsoft Update for PowerShell FAQ
 summary: |
-  PowerShell 7.2 through 7.6 MSI packages offer an option to enable Microsoft Update support.
-  PowerShell 7.7 doesn't provide an MSI package. For its installation and update options, see
+  PowerShell 7.2 through 7.6 x64 MSI packages offer an option to enable Microsoft Update support.
+  PowerShell 7.7 doesn't provide an MSI package and isn't available through the MSI-based Microsoft
+  Update channel. For its installation and update options, see the
   [Install PowerShell on Windows](install-powershell-on-windows.md).
 
 sections:
