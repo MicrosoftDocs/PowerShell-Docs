@@ -2,7 +2,7 @@
 external help file: Microsoft.PowerShell.Commands.Utility.dll-Help.xml
 Locale: en-US
 Module Name: Microsoft.PowerShell.Utility
-ms.date: 01/20/2023
+ms.date: 12/09/2026
 online version: https://learn.microsoft.com/powershell/module/microsoft.powershell.utility/enable-psbreakpoint?view=powershell-7.4&WT.mc_id=ps-gethelp
 schema: 2.0.0
 aliases:
@@ -72,36 +72,19 @@ Enable-PSBreakpoint -Id 0, 1, 5
 This example re-enables a breakpoint that has been disabled.
 
 ```powershell
-$B = Set-PSBreakpoint -Script "sample.ps1" -Variable Name -PassThru
-$B | Enable-PSBreakpoint -PassThru
+$B = Set-PSBreakpoint -Script "sample.ps1" -Variable Name
+($B | Disable-PSBreakpoint -PassThru).Enabled
+($B | Enable-PSBreakpoint -PassThru).Enabled
 ```
 
 ```Output
-AccessMode : Write
-Variable   : Name
-Action     :
-Enabled    : False
-HitCount   : 0
-Id         : 0
-Script     : C:\ps-test\sample.ps1
-ScriptName : C:\ps-test\sample.ps1
-
-AccessMode : Write
-Variable   : Name
-Action     :
-Enabled    : True
-HitCount   : 0
-Id         : 0
-Script     : C:\ps-test\sample.ps1
-ScriptName : C:\ps-test\sample.ps1
+False
+True
 ```
 
-`Set-PSBreakpoint` creates a breakpoint on the **Name** variable in the `Sample.ps1` script saving
-the breakpoint object in the `$B` variable. The **PassThru** parameter displays the value of the
-**Enabled** property of the breakpoint is **False**.
-
-`Enable-PSBreakpoint` re-enables the breakpoint. Again, using the **PassThru** parameter we see that
-the value of the **Enabled** property is **True**.
+`Set-PSBreakpoint` creates a breakpoint on the **Name** variable in `sample.ps1` and stores
+the breakpoint in `$B`. The next two commands disable and re-enable the breakpoint. Each uses
+**PassThru** to return the breakpoint so you can see its **Enabled** property after the change.
 
 ### Example 4: Enable breakpoints using a variable
 
