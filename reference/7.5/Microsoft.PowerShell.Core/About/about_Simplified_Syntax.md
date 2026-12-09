@@ -1,7 +1,7 @@
 ---
 description: Describes easier, more natural-language ways of scripting filters for collections of objects.
 Locale: en-US
-ms.date: 01/18/2026
+ms.date: 12/09/2026
 online version: https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_simplified_syntax?view=powershell-7.5&WT.mc_id=ps-gethelp
 schema: 2.0.0
 title: about_Simplified_Syntax
@@ -31,8 +31,8 @@ Consider the following two invocations:
 ```powershell
 Get-ChildItem Cert:\LocalMachine\Root |
     Where-Object -FilterScript { $_.FriendlyName -eq 'Verisign' }
-Get-ChildItem Cert:\ -Recurse |
-    ForEach-Object -FilterScript { $_.GetKeyAlgorithm() }
+Get-ChildItem Cert:\LocalMachine\Root |
+    ForEach-Object -Process { $_.GetKeyAlgorithm() }
 ```
 
 > [!NOTE]
@@ -51,7 +51,7 @@ standard syntax examples:
 ```powershell
 Get-ChildItem Cert:\LocalMachine\Root |
     Where-Object -Property FriendlyName -EQ 'Verisign'
-Get-ChildItem Cert:\ -Recurse |
+Get-ChildItem Cert:\LocalMachine\Root |
     ForEach-Object -MemberName GetKeyAlgorithm
 ```
 
@@ -61,7 +61,7 @@ commands:
 
 ```powershell
 dir Cert:\LocalMachine\Root | where FriendlyName -EQ 'Verisign'
-dir Cert:\ -Recurse | foreach GetKeyAlgorithm
+dir Cert:\LocalMachine\Root | foreach GetKeyAlgorithm
 ```
 
 While both syntaxes work, the simplified syntax returns results without
