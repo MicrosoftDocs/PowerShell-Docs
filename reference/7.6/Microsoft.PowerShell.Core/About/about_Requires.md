@@ -1,7 +1,7 @@
 ---
 description: Prevents a script from running without the required elements.
 Locale: en-US
-ms.date: 08/17/2023
+ms.date: 12/02/2026
 online version: https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_requires?view=powershell-7.6&WT.mc_id=ps-gethelp
 schema: 2.0.0
 title: about_Requires
@@ -36,6 +36,26 @@ For more information about the syntax, see
 
 A script can include more than one `#Requires` statement. The `#Requires`
 statements can appear on any line in a script.
+
+When a script uses [comment-based help][script-help], the `#Requires` statement
+can come before or after the help block. Leave a blank line between the two so
+that `Get-Help` can find the script help. In this example, `Get-Help` displays
+the synopsis `Gets the current date.`
+
+```powershell
+#Requires -Version 5.1
+
+<#
+.SYNOPSIS
+Gets the current date.
+#>
+Get-Date
+```
+
+If the first statement after the script help is a function declaration, put the
+`#Requires` statement before the help block and leave at least two blank lines
+between the help block and the function. This keeps the help attached to the
+script.
 
 Placing a `#Requires` statement inside a function doesn't limit its scope. All
 `#Requires` statements are always applied globally, and must be met, before the
@@ -217,3 +237,5 @@ param
 
 - [about_Automatic_Variables](about_Automatic_Variables.md)
 - [about_Language_Keywords](about_Language_Keywords.md)
+
+[script-help]: about_Comment_Based_Help.md#syntax-for-comment-based-help-in-scripts
