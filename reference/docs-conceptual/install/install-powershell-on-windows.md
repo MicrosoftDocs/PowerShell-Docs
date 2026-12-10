@@ -84,7 +84,7 @@ the MSIX package.
 <a id="msi"></a>To install PowerShell on Windows, use the following links to download the install
 package from GitHub.
 
-Latest stable release:
+PowerShell 7.6 LTS MSI installers:
 
 - [PowerShell-7.6.6-win-x64.msi][17]
 - [PowerShell-7.6.6-win-arm64.msi][15]
@@ -150,10 +150,12 @@ For a full list of command-line options for `Msiexec.exe`, see [Command line opt
 ### Install the ZIP package
 
 <a id="zip"></a>PowerShell binary ZIP archives are provided to enable advanced deployment scenarios.
-Download one of the following ZIP archives from the [current release][21] page.
+Download the ZIP archive for your system:
 
-- [PowerShell-7.6.6-win-x64.zip][18]
-- [PowerShell-7.6.6-win-arm64.zip][16]
+- Latest stable - [PowerShell-7.7.1-win-x64.zip][ps77-zip-x64] or
+  [PowerShell-7.7.1-win-arm64.zip][ps77-zip-arm64]
+- Current LTS - [PowerShell-7.6.6-win-x64.zip][18] or
+  [PowerShell-7.6.6-win-arm64.zip][16]
 
 Depending on how you download the file you may need to unblock the file using the `Unblock-File`
 cmdlet. Unzip the contents to the location of your choice and run `pwsh.exe` from there. Unlike
@@ -194,7 +196,7 @@ To manually install the MSIX package, download one of the following packages fro
 releases page and double-click the file to install it.
 
 - Current LTS - [PowerShell-7.6.6.msixbundle][19]
-- Latest stable - [PowerShell-7.5.11.msixbundle][14]
+- Latest stable - [PowerShell-7.7.1.msixbundle][14]
 - Previous LTS - [PowerShell-7.4.20.msixbundle][13]
 - Current preview - [PowerShellPreview-7.7.0-preview.5.msixbundle][20]
 
@@ -357,7 +359,7 @@ can't support those methods.
 [11]: #winget
 [12]: #zip
 [13]: https://github.com/PowerShell/PowerShell/releases/download/v7.4.20/PowerShell-7.4.20.msixbundle
-[14]: https://github.com/PowerShell/PowerShell/releases/download/v7.5.11/PowerShell-7.5.11.msixbundle
+[14]: https://github.com/PowerShell/PowerShell/releases/download/v7.7.1/PowerShell-7.7.1.msixbundle
 [15]: https://github.com/PowerShell/PowerShell/releases/download/v7.6.6/PowerShell-7.6.6-win-arm64.msi
 [16]: https://github.com/PowerShell/PowerShell/releases/download/v7.6.6/PowerShell-7.6.6-win-arm64.zip
 [17]: https://github.com/PowerShell/PowerShell/releases/download/v7.6.6/PowerShell-7.6.6-win-x64.msi
@@ -369,3 +371,5 @@ can't support those methods.
 [23]: media/install-powershell-on-windows/powershell-start-menu.png
 [24]: microsoft-update-faq.yml
 [25]: PowerShell-Support-Lifecycle.md
+[ps77-zip-x64]: https://github.com/PowerShell/PowerShell/releases/download/v7.7.1/PowerShell-7.7.1-win-x64.zip
+[ps77-zip-arm64]: https://github.com/PowerShell/PowerShell/releases/download/v7.7.1/PowerShell-7.7.1-win-arm64.zip
