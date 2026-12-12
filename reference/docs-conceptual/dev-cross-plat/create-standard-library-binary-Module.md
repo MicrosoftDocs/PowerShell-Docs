@@ -285,26 +285,26 @@ Import-Module ".\Output\$module\$module.psd1"
 From here, we can drop the `.\Output\$module` folder into our `$Env:PSModulePath` directory and it
 autoloads our command whenever we need it.
 
-### Update: dotnet new PSModule
+### Create a project from the PowerShell Standard module template
 
-I learned that the `dotnet` tool has a `PSModule` template.
+This alternative uses the `dotnet new install` syntax, which requires the .NET 7 SDK or later.
+Create an empty directory named for your module outside the earlier `src` directory so its
+`global.json` can't select SDK 2.1.0. From the new directory, use `dotnet --version` to confirm the
+selected SDK version and set `$module` to the directory name.
 
-All the steps that I outlined above are still valid, but this template cuts many of them out. It's
-still a fairly new template that's still getting some polish placed on it. Expect it to keep getting
-better from here.
-
-This is how you use install and use the PSModule template.
+The `psmodule` template creates a project that references the PowerShell Standard Library and
+includes a sample cmdlet.
 
 ```powershell
-dotnet new -i Microsoft.PowerShell.Standard.Module.Template
+dotnet new install Microsoft.PowerShell.Standard.Module.Template
 dotnet new psmodule
 dotnet build
 Import-Module "bin\Debug\netstandard2.0\$module.dll"
 Get-Module $module
 ```
 
-This minimally-viable template takes care of adding the .NET SDK, PowerShell Standard Library, and
-creates an example class in the project. You can build it and run it right away.
+For the template installation output and an example of running the sample cmdlet, see
+[Creating a new module](Writing-Portable-Modules.md#creating-a-new-module).
 
 ## Important details
 
