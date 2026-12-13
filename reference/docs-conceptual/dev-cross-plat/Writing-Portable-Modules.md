@@ -1,16 +1,16 @@
 ---
-description: This article explains how to create modules new modules or update existing modules so that they work across the platforms supported by PowerShell.
-ms.date: 12/08/2025
+description: This article explains how to create new modules or update existing modules so that they work across the platforms supported by PowerShell.
+ms.date: 12/13/2026
 title: Writing Portable Modules
 ---
 
 # Portable Modules
 
-Windows PowerShell is written for [.NET Framework][03] while PowerShell Core is written for
-[.NET Core][04]. Portable modules are modules that work in both Windows PowerShell and PowerShell
-Core. While .NET Framework and .NET Core are highly compatible, there are differences in the
-available APIs between the two. There are also differences in the APIs available in Windows
-PowerShell and PowerShell Core. Modules intended to be used in both environments need to be aware of
+Windows PowerShell is written for [.NET Framework][03], while PowerShell 7+ (and PowerShell Core 6)
+is written for [.NET][04]. Portable modules are modules that work in both Windows PowerShell 5.1 and
+PowerShell 7+. While .NET Framework and .NET share a large common API surface (captured by .NET
+Standard 2.0), there are differences in available APIs between the two runtimes and between Windows
+PowerShell and PowerShell 7+. Modules intended to be used in both environments need to account for
 these differences.
 
 ## Porting an existing module
@@ -29,22 +29,31 @@ the module manifest.
 The **RootModule** property in the module manifest should be set to the name of the assembly
 (`.dll`) implementing the cmdlets.
 
-### The .NET Portability Analyzer (aka APIPort)
+### Analyzing .NET API compatibility
 
-To port modules written for Windows PowerShell to work with PowerShell Core, start with the
-[.NET Portability Analyzer][08]. Run this tool against your compiled assembly to determine if the
-.NET APIs used in the module are compatible with .NET Framework, .NET Core, and other .NET runtimes.
-The tool suggests alternate APIs if they exist. Otherwise, you may need to add [runtime checks][15]
-and restrict capabilities not available in specific runtimes.
+To port existing binary modules written for Windows PowerShell 5.1 to work with PowerShell 7+, evaluate
+which .NET Framework APIs your module depends on:
+
+- Use the [.NET Upgrade Assistant][08] to analyze .NET Framework libraries and identify APIs that
+  aren't supported on modern .NET.
+- Enable the [.NET platform compatibility analyzer (`CA1416`)][16] to catch OS-specific API calls at
+  compile time when targeting cross-platform or multi-targeted builds.
+- Add [runtime checks][15] (`OperatingSystem` or `RuntimeInformation`) to guard capabilities that are
+  only available on specific operating systems or .NET runtimes.
 
 ## Creating a new module
 
-If creating a new module, the recommendation is to use the [.NET CLI][02].
+To create a new portable binary module from the command line, use the [.NET SDK][02]. You can
+either scaffold a project using the PowerShell Standard module template shown below, or follow the
+step-by-step walkthrough in [How to create a Standard Library binary module][17] using
+`dotnet new classlib`. For guidance on selecting the right NuGet packages and setting
+`PrivateAssets="all"`, see [Choosing the right PowerShell NuGet package][18].
 
 ### Installing the PowerShell Standard module template
 
-Once the .NET CLI is installed, install a template library to generate a simple PowerShell module.
-The module will be compatible with Windows PowerShell, PowerShell Core, Windows, Linux, and macOS.
+Once the .NET SDK (7.0 or later for `dotnet new install`) is installed, install the template
+package to generate a portable PowerShell module project targeting `netstandard2.0`. The generated
+module is compatible with Windows PowerShell 5.1, PowerShell 7+, Windows, Linux, and macOS.
 
 The following example shows how to install the template:
 
@@ -211,7 +220,7 @@ PowerShell Gallery supports the following compatibility values:
 
 | Tag               | Description                                |
 |-------------------|--------------------------------------------|
-| PSEdition_Core    | Compatible with PowerShell Core 6          |
+| PSEdition_Core    | Compatible with PowerShell 7+ (and Core 6) |
 | PSEdition_Desktop | Compatible with Windows PowerShell         |
 | Windows           | Compatible with Windows                    |
 | Linux             | Compatible with Linux (no specific distro) |
@@ -313,7 +322,7 @@ managed.dll folder
 [05]: /dotnet/standard/net-standard
 [06]: /powershell/gallery/concepts/module-psedition-support
 [07]: /powershell/scripting/developer/cmdlet/modules-and-snap-ins
-[08]: https://github.com/Microsoft/dotnet-apiport
+[08]: /dotnet/core/porting/upgrade-assistant-overview
 [09]: https://github.com/PowerShell/PowerShellStandard
 [10]: https://www.nuget.org/packages/PowerShellStandard.Library/5.1.0
 [11]: https://www.powershellgallery.com
@@ -321,3 +330,6 @@ managed.dll folder
 [13]: xref:Microsoft.PowerShell.Core.New-ModuleManifest
 [14]: xref:System.Management.Automation.PSSnapIn
 [15]: xref:System.Runtime.InteropServices.RuntimeInformation.FrameworkDescription%2A
+[16]: /dotnet/standard/analyzers/platform-compat-analyzer
+[17]: create-standard-library-binary-Module.md
+[18]: choosing-the-right-nuget-package.md
