@@ -1,7 +1,7 @@
 ---
 description: Alongside the executable packages published with each PowerShell release, the PowerShell team also maintains several packages available on NuGet. These packages allow targeting PowerShell as an API platform in .NET.
 ms.custom: rjmholt
-ms.date: 09/08/2026
+ms.date: 12/13/2026
 title: Choosing the right PowerShell NuGet package for your .NET project
 ---
 # Choosing the right PowerShell NuGet package for your .NET project
@@ -201,6 +201,40 @@ Publishing an application targeting `Microsoft.PowerShell.SDK` includes all thes
 any dependencies PowerShell requires. It also includes other assets that PowerShell required in its
 build, such as the module manifests for `Microsoft.PowerShell.*` modules and the `ref` directory
 required by [Add-Type][27].
+
+### Self-contained deployment and the Modules directory
+
+When you publish without a Runtime Identifier (RID), `System.Management.Automation.dll` and the
+`Modules` directory sit together in the same `runtimes/<os>/lib/<tfm>/` directory (where `<os>` is
+`win` on Windows or `unix` on Linux and macOS). However, when you publish a RID-specific or
+self-contained application using `dotnet publish -r <RID>`, .NET copies `System.Management.Automation.dll`
+and the other runtime assemblies directly into the publish root directory, while the `Modules`
+directory remains under `runtimes/<os>/lib/<tfm>/Modules`.
+
+Because `$PSHOME` resolves to the directory containing `System.Management.Automation.dll`, the hosted
+PowerShell engine looks for built-in modules under `<publish-dir>/Modules` rather than the
+`runtimes/` subfolder. To ensure built-in SDK modules are available in self-contained or
+RID-specific deployments, add an MSBuild target to your `.csproj` file that copies the `Modules`
+directory to the publish output root:
+
+```xml
+<Target Name="CopyPowerShellModulesOnPublish"
+        AfterTargets="Publish"
+        Condition="'$(RuntimeIdentifier)' != ''">
+  <PropertyGroup>
+    <_PSOsFolder Condition="$(RuntimeIdentifier.StartsWith('win'))">win</_PSOsFolder>
+    <_PSOsFolder Condition="'$(_PSOsFolder)' == ''">unix</_PSOsFolder>
+    <_PSModulesSource>$(PublishDir)runtimes\$(_PSOsFolder)\lib\$(TargetFramework)\Modules</_PSModulesSource>
+  </PropertyGroup>
+  <ItemGroup Condition="Exists('$(_PSModulesSource)')">
+    <_PSModuleFiles Include="$(_PSModulesSource)\**\*" />
+  </ItemGroup>
+  <Copy Condition="'@(_PSModuleFiles)' != ''"
+        SourceFiles="@(_PSModuleFiles)"
+        DestinationFiles="@(_PSModuleFiles->'$(PublishDir)Modules\%(RecursiveDir)%(Filename)%(Extension)')"
+        SkipUnchangedFiles="true" />
+</Target>
+```
 
 `Microsoft.PowerShell.SDK` is best suited for:
 
