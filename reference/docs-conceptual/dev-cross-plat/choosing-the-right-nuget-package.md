@@ -220,13 +220,14 @@ directory to the publish output root:
 ```xml
 <Target Name="CopyPowerShellModulesOnPublish"
         AfterTargets="Publish"
-        Condition="'$(RuntimeIdentifier)' != ''">
+        Condition="'$(RuntimeIdentifier)' != '' and Exists('$(PublishDir)runtimes')">
   <PropertyGroup>
     <_PSOsFolder Condition="$(RuntimeIdentifier.StartsWith('win'))">win</_PSOsFolder>
     <_PSOsFolder Condition="'$(_PSOsFolder)' == ''">unix</_PSOsFolder>
-    <_PSModulesSource>$(PublishDir)runtimes\$(_PSOsFolder)\lib\$(TargetFramework)\Modules</_PSModulesSource>
+    <_PSRuntimesLibDir>$(PublishDir)runtimes\$(_PSOsFolder)\lib</_PSRuntimesLibDir>
+    <_PSModulesSource Condition="Exists('$(_PSRuntimesLibDir)')">$([System.IO.Directory]::GetDirectories('$(_PSRuntimesLibDir)', 'Modules', System.IO.SearchOption.AllDirectories)[0])</_PSModulesSource>
   </PropertyGroup>
-  <ItemGroup Condition="Exists('$(_PSModulesSource)')">
+  <ItemGroup Condition="'$(_PSModulesSource)' != '' and Exists('$(_PSModulesSource)')">
     <_PSModuleFiles Include="$(_PSModulesSource)\**\*" />
   </ItemGroup>
   <Copy Condition="'@(_PSModuleFiles)' != ''"
