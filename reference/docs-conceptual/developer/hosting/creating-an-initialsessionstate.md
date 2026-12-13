@@ -1,6 +1,6 @@
 ---
 description: Creating an InitialSessionState
-ms.date: 09/13/2016
+ms.date: 12/13/2026
 title: Creating an InitialSessionState
 ---
 # Creating an InitialSessionState
@@ -78,6 +78,76 @@ namespace SampleHost
   } // End SampleHost.
 }
 ```
+
+## Configuring and bundling modules in PowerShell SDK hosts
+
+When hosting PowerShell with the `Microsoft.PowerShell.SDK` NuGet package, PowerShell resolves
+`$PSHOME` to the directory containing `System.Management.Automation.dll`. By default, the hosted
+runspace's `$env:PSModulePath` searches `$PSHOME/Modules` (and standard user/shared PowerShell
+module directories) rather than Windows PowerShell 5.1 system directories such as
+`C:\Windows\System32\WindowsPowerShell\v1.0\Modules`.
+
+Keep the following behavior in mind when configuring modules in a hosted SDK application:
+
+- **Default module availability:** `InitialSessionState.CreateDefault2()` loads only the core
+  commands from `Microsoft.PowerShell.Core`. Commands from other built-in modules (such as
+  `Microsoft.PowerShell.Management` or `Microsoft.PowerShell.Utility`) are auto-loaded on demand if
+  the corresponding module folders exist in `$env:PSModulePath`—including `$PSHOME/Modules`—or can
+  be preloaded with `ImportPSModule()`. `InitialSessionState.CreateDefault()` adds the broader set
+  of built-in cmdlets and providers directly to the initial session state.
+- **Preloading specific or bundled modules:** Use
+  [ImportPSModule](/dotnet/api/system.management.automation.runspaces.initialsessionstate.importpsmodule)
+  to load modules by name from `$env:PSModulePath` (or by full path to a `.psd1`/`.psm1` file), or
+  use
+  [ImportPSModulesFromPath](/dotnet/api/system.management.automation.runspaces.initialsessionstate.importpsmodulesfrompath)
+  to load all modules packaged in a custom directory distributed with your application.
+- **Execution policy on Windows:** If your hosted application imports script modules (`.psm1`) or
+  module manifests (`.psd1`) on Windows, set `InitialSessionState.ExecutionPolicy` appropriately
+  (for example, `Microsoft.PowerShell.ExecutionPolicy.RemoteSigned` or `Bypass`), because the
+  Windows default policy (`Restricted`) blocks script module loading when running outside an
+  explicitly configured session.
+
+The following example configures a custom runspace with `CreateDefault2()`, sets the execution policy,
+imports a built-in SDK module by name, and loads custom modules bundled alongside the application:
+
+```csharp
+using System;
+using System.IO;
+using System.Management.Automation;
+using System.Management.Automation.Runspaces;
+using Microsoft.PowerShell;
+
+InitialSessionState iss = InitialSessionState.CreateDefault2();
+
+// On Windows, allow loading bundled script modules.
+if (OperatingSystem.IsWindows())
+{
+    iss.ExecutionPolicy = ExecutionPolicy.RemoteSigned;
+}
+
+// Preload built-in modules (resolved via $env:PSModulePath / $PSHOME/Modules).
+iss.ImportPSModule(new[] { "Microsoft.PowerShell.Management", "Microsoft.PowerShell.Utility" });
+
+// Bundle and load custom modules shipped in an app-local directory.
+string appModulesPath = Path.Combine(AppContext.BaseDirectory, "AppModules");
+if (Directory.Exists(appModulesPath))
+{
+    iss.ImportPSModulesFromPath(appModulesPath);
+}
+
+using Runspace rs = RunspaceFactory.CreateRunspace(iss);
+rs.Open();
+
+using PowerShell ps = PowerShell.Create(rs);
+ps.AddCommand("Get-Date");
+foreach (PSObject result in ps.Invoke())
+{
+    Console.WriteLine(result);
+}
+```
+
+For information about deploying the SDK `Modules` directory in RID-specific and self-contained builds,
+see [Choosing the right PowerShell NuGet package](../../dev-cross-plat/choosing-the-right-nuget-package.md#self-contained-deployment-and-the-modules-directory).
 
 ## See Also
 
