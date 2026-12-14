@@ -43,11 +43,10 @@ which .NET Framework APIs your module depends on:
 
 ## Creating a new module
 
-To create a new portable binary module from the command line, use the [.NET SDK][02]. You can
-either scaffold a project using the PowerShell Standard module template shown below, or follow the
-step-by-step walkthrough in [How to create a Standard Library binary module][17] using
-`dotnet new classlib`. For guidance on selecting the right NuGet packages and setting
-`PrivateAssets="all"`, see [Choosing the right PowerShell NuGet package][18].
+To create a new portable binary module from the command line, use the [.NET SDK][02] and scaffold
+a project using the PowerShell Standard module template shown below. For guidance on selecting the
+right NuGet packages and setting `PrivateAssets="all"`, see
+[Choosing the right PowerShell NuGet package][17].
 
 ### Installing the PowerShell Standard module template
 
@@ -331,5 +330,4 @@ managed.dll folder
 [14]: xref:System.Management.Automation.PSSnapIn
 [15]: xref:System.Runtime.InteropServices.RuntimeInformation.FrameworkDescription%2A
 [16]: /dotnet/standard/analyzers/platform-compat-analyzer
-[17]: create-standard-library-binary-Module.md
-[18]: choosing-the-right-nuget-package.md
+[17]: choosing-the-right-nuget-package.md
