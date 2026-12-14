@@ -83,9 +83,9 @@ namespace SampleHost
 
 When hosting PowerShell with the `Microsoft.PowerShell.SDK` NuGet package, PowerShell resolves
 `$PSHOME` to the directory containing `System.Management.Automation.dll`. By default, the hosted
-runspace's `$env:PSModulePath` searches `$PSHOME/Modules` (and standard user/shared PowerShell
-module directories) rather than Windows PowerShell 5.1 system directories such as
-`C:\Windows\System32\WindowsPowerShell\v1.0\Modules`.
+runspace's `$env:PSModulePath` searches `$PSHOME/Modules` for the SDK's built-in modules alongside
+standard user, shared, and inherited system module directories (such as
+`C:\Windows\System32\WindowsPowerShell\v1.0\Modules` on Windows).
 
 Keep the following behavior in mind when configuring modules in a hosted SDK application:
 
@@ -146,8 +146,8 @@ foreach (PSObject result in ps.Invoke())
 }
 ```
 
-For information about deploying the SDK `Modules` directory in RID-specific and self-contained builds,
-see [Choosing the right PowerShell NuGet package](../../dev-cross-plat/choosing-the-right-nuget-package.md#self-contained-deployment-and-the-modules-directory).
+For more information about selecting and packaging `Microsoft.PowerShell.SDK` for hosting scenarios,
+see [Choosing the right PowerShell NuGet package](../../dev-cross-plat/choosing-the-right-nuget-package.md#microsoftpowershellsdk).
 
 ## See Also
 
