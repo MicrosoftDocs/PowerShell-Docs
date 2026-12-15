@@ -19,6 +19,9 @@ What factors contributed to the outcomes observed between the two assessments?
 
 > Experts don't always know the answers, but they know how to figure out the answers.
 
+> [!TIP]
+> Try 'Get-Help Get-process -Examples' to see real examples for any command.
+
 The outcomes observed in the results of the two tests were because experts don't memorize thousands
 of PowerShell commands. Instead, they excel at using the Help system within PowerShell, enabling
 them to discover and learn how to use commands when necessary.
