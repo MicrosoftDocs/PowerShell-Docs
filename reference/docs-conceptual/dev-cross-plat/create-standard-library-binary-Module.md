@@ -110,10 +110,10 @@ I'm working out of the `src` folder for this section.
 Set-Location 'src'
 ```
 
-Using the dotnet command, create a new class library.
+Using the dotnet command, create a new class library targeting `netstandard2.0`.
 
 ```powershell
-dotnet new classlib --name $module
+dotnet new classlib --name $module --framework netstandard2.0
 ```
 
 This created the library project in a subfolder but I don't want that extra level of nesting. I'm
@@ -122,13 +122,6 @@ going to move those files up a level.
 ```powershell
 Move-Item -Path .\$module\* -Destination .\
 Remove-Item $module -Recurse
-```
-
-Set the .NET core SDK version for the project. I have the 2.1 SDK so I'm going to specify `2.1.0`.
-Use `2.0.0` if you're using the 2.0 SDK.
-
-```powershell
-dotnet new globaljson --sdk-version 2.1.0
 ```
 
 Add the **PowerShell Standard Library** [NuGet package][10] to the project. Make sure you use the
