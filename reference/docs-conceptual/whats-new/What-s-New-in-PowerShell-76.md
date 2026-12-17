@@ -1,13 +1,13 @@
 ---
 title: What's New in PowerShell 7.6
 description: New features and changes released in PowerShell 7.6
-ms.date: 09/08/2026
+ms.date: 12/03/2026
 ---
 
 # What's New in PowerShell 7.6
 
-PowerShell 7.6.6 includes the following features, updates, and breaking changes. PowerShell
-7.6.6 is built on the .NET 10.0.12 runtime.
+PowerShell 7.6.10 includes the following features, updates, and breaking changes. PowerShell
+7.6.10 is built on the .NET 10.0.15 runtime.
 
 For a complete list of changes, see the [CHANGELOG][log] in the GitHub repository.
 
@@ -20,9 +20,9 @@ The macOS PKG package is now notarized and signed by Microsoft. For more informa
 
 ## Updated modules
 
-PowerShell 7.6.6 includes the following updated modules:
+PowerShell 7.6.10 includes the following updated modules:
 
-- **Microsoft.PowerShell.PSResourceGet** v1.2.0
+- **Microsoft.PowerShell.PSResourceGet** v1.2.1
 - **PSReadLine** v2.4.5
 - **Microsoft.PowerShell.ThreadJob** v2.2.0
 
@@ -96,6 +96,12 @@ PowerShell 7.6.6 includes the following updated modules:
 
 ## Cmdlet improvements
 
+- Add warning for SHA-1 File Catalog ([#28311][28311])
+- Ensure all errors are returned for `Test-Json` with List output format ([#28273][28273])
+- Prevent localization of WPF key gesture strings ([#28097][28097])
+- Allow user to force the default implicit formatting to use `AutoSize` ([#28096][28096])
+- Add `GetImportModuleCommand` method and session restriction check in `Show-Command`
+  ([#28088][28088])
 - Update `MaxVisitCount` and `MaxHashtableKeyCount` if `VisitorSafeValueContext` indicates
   `SkipLimitCheck` is true for `Import-PowerShellDataFile`
 - Add implicit localization fallback to `Import-LocalizedData` ([#19896][19896]) (Thanks
@@ -150,12 +156,16 @@ PowerShell 7.6.6 includes the following updated modules:
 
 ## Engine improvements
 
+- Use `GetCurrentPackageFamilyNameNative` API instead of path matching to detect MSIX installation
+  ([#28313][28313])
+- Remove the Update Notification feature from PowerShell ([#28242][28242])
+- Tolerate IO/JSON errors reading the per-user `powershell.config.json` ([#28084][28084])
+- Handle MSIX installation specially when prepending to PATH ([#28091][28091])
 - Add support for new WLDP setting `EnableFileOnlyEntry` ([#27922][27922])
 - Fix the dot-sourcing behavior of `pwsh -file` for advanced-function scripts ([#27762][27762])
 - Fix checks for local user config file paths ([#27432][27432])
 - Update PowerShell telemetry to respect the diagnostics and feedback setting on Windows ([#27438][27438])
 - Enable usage in AppContainers ([#27423][27423])
-- Delay update notification for one week to ensure all packages become available ([#27220][27220])
 - Fix a regression in the API `CompletionCompleters.CompleteFilename()` that causes null reference
   exception ([#26487][26487])
 - Close pipe client handles after creating the child ssh process ([#26564][26564])
@@ -316,9 +326,17 @@ This release includes the following experimental features:
 [26564]: https://github.com/PowerShell/PowerShell/pull/26564
 [26571]: https://github.com/PowerShell/PowerShell/pull/26571
 [26572]: https://github.com/PowerShell/PowerShell/pull/26572
-[27220]: https://github.com/PowerShell/PowerShell/pull/27220
 [27423]: https://github.com/PowerShell/PowerShell/pull/27423
 [27432]: https://github.com/PowerShell/PowerShell/pull/27432
 [27438]: https://github.com/PowerShell/PowerShell/pull/27438
 [27762]: https://github.com/PowerShell/PowerShell/pull/27762
 [27922]: https://github.com/PowerShell/PowerShell/pull/27922
+[28084]: https://github.com/PowerShell/PowerShell/pull/28084
+[28088]: https://github.com/PowerShell/PowerShell/pull/28088
+[28091]: https://github.com/PowerShell/PowerShell/pull/28091
+[28096]: https://github.com/PowerShell/PowerShell/pull/28096
+[28097]: https://github.com/PowerShell/PowerShell/pull/28097
+[28242]: https://github.com/PowerShell/PowerShell/pull/28242
+[28273]: https://github.com/PowerShell/PowerShell/pull/28273
+[28311]: https://github.com/PowerShell/PowerShell/pull/28311
+[28313]: https://github.com/PowerShell/PowerShell/pull/28313
