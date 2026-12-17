@@ -1,7 +1,7 @@
 ---
 description: Variable
 Locale: en-US
-ms.date: 10/18/2018
+ms.date: 12/09/2026
 online version: https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_variable_provider?view=powershell-7.4&WT.mc_id=ps-gethelp
 schema: 2.0.0
 title: about_Variable_Provider
@@ -231,7 +231,7 @@ This command deletes the `serv` variable from the current session. You can use
 this command in any PowerShell drive.
 
 ```powershell
-Remove-Variable -Path Variable:serv
+Remove-Item -Path Variable:serv
 ```
 
 ### Delete variables using the -Force parameter
