@@ -1,7 +1,7 @@
 ---
 description: FileSystem
 Locale: en-US
-ms.date: 07/10/2023
+ms.date: 12/09/2026
 online version: https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_filesystem_provider?view=powershell-7.4&WT.mc_id=ps-gethelp
 schema: 2.0.0
 title: about_FileSystem_Provider
@@ -137,7 +137,7 @@ The following command copies all of the files and directories under the path
 `C:\temp\` to the folder `C:\Windows\Temp`.
 
 ```powershell
-Copy-Item -Path C:\temp\* -Destination C:\Windows\Temp -Recurse -File
+Copy-Item -Path C:\temp\* -Destination C:\Windows\Temp -Recurse
 ```
 
 `Copy-Item` overwrites files in the destination directory without prompting for
@@ -247,9 +247,8 @@ You can use the **Delimiter** parameter to specify an alternate delimiter. If
 you set it to the characters that denote the end of a section or the beginning
 of the next section, you can split the file into logical parts.
 
-The first command gets the `Employees.txt` file and splits it into sections,
-each of which ends with the words "End of Employee Record" and it saves it in
-the `$e` variable.
+The first command reads `Employees.txt` and uses "End Of Employee Record" as
+the delimiter between records. It saves the records in the `$e` variable.
 
 The second command uses array notation to get the first item in the collection
 in `$e`. It uses an index of 0, because PowerShell arrays are zero-based.
@@ -260,7 +259,7 @@ For more information about `Get-Content` cmdlet, see the help topic for the
 For more information about arrays, see [about_Arrays][07].
 
 ```powershell
-$e = Get-Content C:\test\employees.txt -Delimited "End Of Employee Record"
+$e = Get-Content C:\test\employees.txt -Delimiter "End Of Employee Record"
 $e[0]
 ```
 
