@@ -1,7 +1,7 @@
 ---
 description: Provides details about background jobs on local and remote computers.
 Locale: en-US
-ms.date: 03/24/2025
+ms.date: 12/09/2026
 online version: https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_job_details?view=powershell-7.6&WT.mc_id=ps-gethelp
 schema: 2.0.0
 title: about_Job_Details
@@ -87,7 +87,7 @@ The child job objects have a **Name**, **Id**, and **InstanceId** that differ
 from the parent job so that you can manage the parent and child jobs
 individually or as a unit.
 
-To get the parent and child jobs of a job, use the **IncludeChildJobs**
+To get the parent and child jobs of a job, use the **IncludeChildJob**
 parameter of the `Get-Job` cmdlet. The **IncludeChildJob** parameter was
 introduced in Windows PowerShell 3.0.
 
@@ -119,7 +119,7 @@ Id Name   PSJobTypeName State      HasMoreData   Location    Command
 ```
 
 To get the child jobs of a job on all versions of PowerShell,
-use the **ChildJob** property of the parent job.
+use the **ChildJobs** property of the parent job.
 
 ```powershell
 (Get-Job Job1).ChildJobs
@@ -184,7 +184,7 @@ $invokeCommandSplat = @{
 $j = Invoke-Command @invokeCommandSplat
 ```
 
-When you display the Name and **ChildJob** properties of the job in `$j`, it
+When you display the Name and **ChildJobs** properties of the job in `$j`, it
 shows that the command returned a job object with three child jobs, one for
 each computer.
 
@@ -213,7 +213,7 @@ But when you run a `Get-Job` command that gets the child jobs, the output
 shows that only one child job failed.
 
 ```powershell
-Get-Job -IncludeChildJobs
+Get-Job -Id $j.Id -IncludeChildJob
 ```
 
 ```Output
