@@ -2,7 +2,7 @@
 external help file: Microsoft.PowerShell.Commands.Utility.dll-Help.xml
 Locale: en-US
 Module Name: Microsoft.PowerShell.Utility
-ms.date: 05/22/2023
+ms.date: 12/17/2026
 online version: https://learn.microsoft.com/powershell/module/microsoft.powershell.utility/read-host?view=powershell-7.7&WT.mc_id=ps-gethelp
 schema: 2.0.0
 title: Read-Host
@@ -34,7 +34,7 @@ user for input. Because you can save the input as a secure string, you can use t
 users for secure data, such as passwords.
 
 > [!NOTE]
-> `Read-Host` has a limit of 1022 characters it can accept as input from a user.
+> `Read-Host` has a limit of 8190 characters it can accept as input from a user.
 
 ## EXAMPLES
 
