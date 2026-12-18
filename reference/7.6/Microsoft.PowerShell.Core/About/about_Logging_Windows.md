@@ -1,7 +1,7 @@
 ---
 description: PowerShell logs internal operations from the engine, providers, and cmdlets to the Windows event log.
 Locale: en-US
-ms.date: 01/18/2026
+ms.date: 12/02/2026
 online version: https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_logging_windows?view=powershell-7.6&WT.mc_id=ps-gethelp
 schema: 2.0.0
 title: about_Logging_Windows
@@ -132,7 +132,7 @@ function Enable-PSScriptBlockLogging {
         $null = New-Item $basePath -Force
     }
 
-    Set-ItemProperty $basePath -Name EnableScriptBlockLogging -Value "1"
+    Set-ItemProperty $basePath -Name EnableScriptBlockLogging -Value 1 -Type DWord
 }
 ```
 
