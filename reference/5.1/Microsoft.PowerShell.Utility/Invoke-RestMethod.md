@@ -2,7 +2,7 @@
 external help file: Microsoft.PowerShell.Commands.Utility.dll-Help.xml
 Locale: en-US
 Module Name: Microsoft.PowerShell.Utility
-ms.date: 01/20/2026
+ms.date: 12/13/2026
 online version: https://learn.microsoft.com/powershell/module/microsoft.powershell.utility/invoke-restmethod?view=powershell-5.1&WT.mc_id=ps-gethelp
 schema: 2.0.0
 aliases:
@@ -35,13 +35,9 @@ The `Invoke-RestMethod` cmdlet sends HTTP and HTTPS requests to Representational
 
 PowerShell formats the response based to the data type. For an RSS or ATOM feed, PowerShell returns
 the Item or Entry XML nodes. For JavaScript Object Notation (JSON) or XML, PowerShell converts, or
-deserializes, the content into `[pscustomobject]` objects. Comments aren't permitted in the JSON
-data.
-
-> [!WARNING]
-> By default, `Invoke-RestMethod` parses the content of the web page. Script code in the web page
-> might be run when the page is parsed. Use the `-UseBasicParsing` switch to avoid script code
-> execution.
+deserializes, the content into `[pscustomobject]` or `[xml]` objects. Comments aren't permitted in
+the JSON data. When the response isn't JSON, XML, or a feed, `Invoke-RestMethod` returns the content
+as a **String** without invoking Internet Explorer's HTML DOM parser (`mshtml`).
 
 This cmdlet is introduced in Windows PowerShell 3.0. This command can be run using the `irm` alias.
 
@@ -618,8 +614,10 @@ Accept wildcard characters: False
 
 ### -UseBasicParsing
 
-Indicates that the cmdlet uses basic parsing. The cmdlet returns the raw HTML in a **String**
-object.
+This parameter is inherited from the shared web request cmdlet base class for compatibility, and
+has no effect on `Invoke-RestMethod`. Unlike `Invoke-WebRequest`, `Invoke-RestMethod` never uses
+Internet Explorer's HTML DOM parser (`mshtml`) and never triggers the Internet Explorer script
+execution warning prompt.
 
 ```yaml
 Type: System.Management.Automation.SwitchParameter
