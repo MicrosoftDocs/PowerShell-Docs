@@ -527,6 +527,25 @@ background. When the JIT-compilation completes, execution is transferred to the 
 Calling a function can be an expensive operation. If you're calling a function in a long running
 tight loop, consider moving the loop inside the function.
 
+When several parts of a script need the same operation, keep the logic in one function. If
+profiling shows that calling the function once per item is costly, let each caller pass a
+collection. For example, two inventory sources can share one function that trims device names:
+
+```powershell
+function Get-DeviceName {
+    param([string[]] $Names)
+
+    foreach ($name in $Names) {
+        $name.Trim()
+    }
+}
+
+Get-DeviceName -Names ' Router01 ', ' Switch01 '
+Get-DeviceName -Names ' Printer01 ', ' Scanner01 '
+```
+
+Each caller invokes the function once for its batch. Both callers use the same normalization rule.
+
 Consider the following examples:
 
 ```powershell
