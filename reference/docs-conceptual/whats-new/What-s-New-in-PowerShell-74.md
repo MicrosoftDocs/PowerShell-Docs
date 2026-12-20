@@ -1,13 +1,13 @@
 ---
 title: What's New in PowerShell 7.4
 description: New features and changes released in PowerShell 7.4
-ms.date: 09/08/2026
+ms.date: 12/13/2026
 ---
 
 # What's New in PowerShell 7.4
 
-PowerShell 7.4.20 includes the following features, updates, and breaking changes. PowerShell 7.4.20
-is built on the .NET 8.0.31 runtime.
+PowerShell 7.4.22 includes the following features, updates, and breaking changes. PowerShell 7.4.22
+is built on the .NET 8.0.33 runtime.
 
 For a complete list of changes, see the [CHANGELOG][chg] in the GitHub repository.
 
@@ -136,6 +136,8 @@ Many thanks to **@CarloToso** and others for all the work on improving web cmdle
 
 ## Other cmdlet improvements
 
+- Add `GetImportModuleCommand` method and session restriction check in `Show-Command`
+  ([#28059][28059])
 - Fix `Out-GridView` by replacing use of obsolete BinaryFormatter with custom implementation
   ([#27426][27426])
 - Update `MaxVisitCount` and `MaxHashtableKeyCount` if `VisitorSafeValueContext` indicates
@@ -185,6 +187,7 @@ Updates to `$PSStyle`
 
 Other Engine updates
 
+- Tolerate IO/JSON errors reading the per-user `powershell.config.json` ([#28048][28048])
 - Fix the dot-sourcing behavior of `pwsh -file` for advanced-function scripts ([#27760][27760])
 - Fix checks for local user config file paths ([#27454][27454])
 - Update PowerShell telemetry to respect the diagnostics and feedback setting on Windows
@@ -359,3 +362,5 @@ For more information about the Experimental Features, see [Using Experimental Fe
 [27426]: https://github.com/PowerShell/PowerShell/pull/27426
 [27430]: https://github.com/PowerShell/PowerShell/pull/27430
 [27760]: https://github.com/PowerShell/PowerShell/pull/27760
+[28048]: https://github.com/PowerShell/PowerShell/pull/28048
+[28059]: https://github.com/PowerShell/PowerShell/pull/28059
