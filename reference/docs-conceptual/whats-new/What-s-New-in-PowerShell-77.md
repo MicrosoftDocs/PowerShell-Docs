@@ -1,13 +1,13 @@
 ---
 title: What's New in PowerShell 7.7
 description: New features and changes released in PowerShell 7.7
-ms.date: 09/21/2026
+ms.date: 12/09/2026
 ---
 
 # What's New in PowerShell 7.7
 
-PowerShell 7.7.0-preview.5 includes the following features, updates, and breaking changes.
-PowerShell 7.7.0-preview.5 is built on the .NET 11.0.0-rc.1 runtime.
+PowerShell 7.7.1 includes the following features, updates, and breaking changes.
+PowerShell 7.7.1 is built on the .NET 11.0.1 runtime.
 
 For a complete list of changes, see the [CHANGELOG][04] in the GitHub repository.
 
@@ -15,7 +15,7 @@ For a complete list of changes, see the [CHANGELOG][04] in the GitHub repository
 
 PowerShell 7.7 includes the following updated modules:
 
-- **Microsoft.PowerShell.PSResourceGet** v1.3.0-preview2
+- **Microsoft.PowerShell.PSResourceGet** v1.3.1
 - **PSReadLine** v2.4.5
 
 ## Breaking Changes
@@ -40,6 +40,18 @@ PowerShell 7.7 includes the following updated modules:
 
 ## Cmdlet improvements
 
+- Add warning for SHA-1 File Catalog ([#28358][28358])
+- Fix `Clear-Host` for remote Windows session from a non-Windows platform ([#28116][28116]) (Thanks
+  @jborean93!)
+- Require `-FetchExternalReference` to resolve external `Test-Json` schema references
+  ([#28205][28205])
+- Honor `-Recurse` when `Get-ChildItem` uses `-Name` ([#28078][28078])
+- Fix `Resolve-Path -Relative` output for dot-prefixed names ([#28087][28087])
+- Treat `StringCollection` as a list collection with the `String` element type ([#28141][28141])
+- Fix duplicate results from `Get-Command` fuzzy matching ([#28042][28042])
+- Avoid extra SMB queries when formatting file names ([#28038][28038])
+- Replace the deprecated `X509Certificate2` constructor with `X509CertificateLoader.LoadCertificate`
+  ([#27965][27965])
 - Allow user to force the default implicit formatting to use `AutoSize` ([#28018][28018])
 - Prevent localization of WPF key gesture strings ([#28020][28020])
 - Improve pointer lifecycle handling in PdhHelper ([#28008][28008])
@@ -108,6 +120,18 @@ PowerShell 7.7 includes the following updated modules:
 
 ## Engine improvements
 
+- Remove the Update Notification feature from PowerShell ([#28242][28242])
+- Protect property assignment on non-core objects to NoteProperty members in Constrained Language
+  Mode ([#28206][28206])
+- Bind Hyper-V socket server V2 to the selected partition VM ID ([#28204][28204])
+- Protect `ForEach()` property assignment on non-core types in Constrained Language Mode
+  ([#28207][28207])
+- Apply implicit-remoting command protections to resolved aliases ([#28208][28208])
+- Validate updatable-help CAB extraction and limit module names to 128 characters ([#28203][28203])
+- Use `GetCurrentPackageFamilyNameNative` API instead of path matching to detect MSIX installation
+  ([#28029][28029])
+- Protect the fallback temporary home directory by enforcing and checking its file mode on Unix
+  platforms ([#27985][27985])
 - Tolerate IO/JSON errors reading the per-user `powershell.config.json` ([#27373][27373])
 - Improve remote prompt handling for `PSCredential` and `SecureString` arrays ([#28007][28007])
 - Improve CAB extraction path handling ([#28009][28009])
@@ -130,7 +154,6 @@ PowerShell 7.7 includes the following updated modules:
 - Refactor the module path construction code to make it more robust and easier to maintain
   ([#26565][26565])
 - Fix checks for local user config file paths ([#26269][26269])
-- Delay update notification for one week to ensure all packages become available ([#27095][27095])
 - Disable AMSI content logging in release ([#26235][26235]) (Thanks @xtqqczze!)
 - Add property and event for debug attach ([#25788][25788]) (Thanks @jborean93!)
 - Enable usage in AppContainers ([#27266][27266])
@@ -148,7 +171,7 @@ PowerShell 7.7 includes the following experimental features.
 [01]: ../learn/experimental-features.md#psloadassemblyfromnativecode
 [02]: ../learn/experimental-features.md#psprofiledscresource
 [03]: ../learn/experimental-features.md#psserializejsonlongenumasnumber
-[04]: https://github.com/PowerShell/PowerShell/blob/master/CHANGELOG/preview.md
+[04]: https://github.com/PowerShell/PowerShell/blob/master/CHANGELOG/7.7.md
 
 [21219]: https://github.com/PowerShell/PowerShell/pull/21219
 [24624]: https://github.com/PowerShell/PowerShell/pull/24624
@@ -191,7 +214,6 @@ PowerShell 7.7 includes the following experimental features.
 [26785]: https://github.com/PowerShell/PowerShell/pull/26785
 [26929]: https://github.com/PowerShell/PowerShell/pull/26929
 [27033]: https://github.com/PowerShell/PowerShell/pull/27033
-[27095]: https://github.com/PowerShell/PowerShell/pull/27095
 [27106]: https://github.com/PowerShell/PowerShell/pull/27106
 [27109]: https://github.com/PowerShell/PowerShell/pull/27109
 [27123]: https://github.com/PowerShell/PowerShell/pull/27123
@@ -213,9 +235,26 @@ PowerShell 7.7 includes the following experimental features.
 [27873]: https://github.com/PowerShell/PowerShell/pull/27873
 [27874]: https://github.com/PowerShell/PowerShell/pull/27874
 [27880]: https://github.com/PowerShell/PowerShell/pull/27880
+[27965]: https://github.com/PowerShell/PowerShell/pull/27965
+[27985]: https://github.com/PowerShell/PowerShell/pull/27985
 [28006]: https://github.com/PowerShell/PowerShell/pull/28006
 [28007]: https://github.com/PowerShell/PowerShell/pull/28007
 [28008]: https://github.com/PowerShell/PowerShell/pull/28008
 [28009]: https://github.com/PowerShell/PowerShell/pull/28009
 [28018]: https://github.com/PowerShell/PowerShell/pull/28018
 [28020]: https://github.com/PowerShell/PowerShell/pull/28020
+[28029]: https://github.com/PowerShell/PowerShell/pull/28029
+[28038]: https://github.com/PowerShell/PowerShell/pull/28038
+[28042]: https://github.com/PowerShell/PowerShell/pull/28042
+[28078]: https://github.com/PowerShell/PowerShell/pull/28078
+[28087]: https://github.com/PowerShell/PowerShell/pull/28087
+[28116]: https://github.com/PowerShell/PowerShell/pull/28116
+[28141]: https://github.com/PowerShell/PowerShell/pull/28141
+[28203]: https://github.com/PowerShell/PowerShell/pull/28203
+[28204]: https://github.com/PowerShell/PowerShell/pull/28204
+[28205]: https://github.com/PowerShell/PowerShell/pull/28205
+[28206]: https://github.com/PowerShell/PowerShell/pull/28206
+[28207]: https://github.com/PowerShell/PowerShell/pull/28207
+[28208]: https://github.com/PowerShell/PowerShell/pull/28208
+[28242]: https://github.com/PowerShell/PowerShell/pull/28242
+[28358]: https://github.com/PowerShell/PowerShell/pull/28358
