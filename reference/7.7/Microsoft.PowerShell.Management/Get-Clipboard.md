@@ -27,8 +27,10 @@ The `Get-Clipboard` cmdlet gets the contents of the clipboard as text. Multiple 
 returned as an array of strings similar to `Get-Content`.
 
 > [!NOTE]
-> On Linux, this cmdlet requires the `xclip` utility to be in the path. On macOS, this cmdlet uses
+> On Linux, accessing the system clipboard requires the `xclip` utility to be in the path. On macOS, this cmdlet uses the `pbpaste` utility. On macOS, this cmdlet uses
 > the `pbpaste` utility.
+>
+> If the system clipboard is not available, for example when `xclip` is not installed on Linux, `Get-Clipboard` falls back to PowerShell's internal clipboard. The internal clipboard is populated only by `Set-Clipboard`, so it may not match your desktop clipboard. Run `Get-Clipboard -Verbose` to see a message when this fallback happens. Without `-Verbose`, the output is unchanged.
 
 ## EXAMPLES
 
