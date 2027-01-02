@@ -18,7 +18,7 @@ A cmdlet is a single command that participates in the pipeline semantics of
 PowerShell. This includes binary cmdlets, PowerShell advanced functions,
 CDXML, and Workflows.
 
-Advanced functions allow you create cmdlets that are written as a PowerShell
+Advanced functions allow you to create cmdlets that are written as a PowerShell
 function. Advanced functions make it easier to create cmdlets without having to
 write and compile a binary cmdlet. Binary cmdlets are .NET classes that are
 written in a .NET language such as C#.
@@ -57,7 +57,7 @@ function Send-Greeting
 ```
 
 This function performs the work in the `process` block, which is equivalent to
-the **ProcessingRecord** method used in compiled cmdlets. The `process` block
+the **ProcessRecord** method used in compiled cmdlets. The `process` block
 and the other named blocks are described in
 [about_Functions_Advanced_Methods][01].
 

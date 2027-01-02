@@ -53,7 +53,7 @@ An alias can be assigned to another alias; however, the new alias is not an alia
 command.
 
 The provider Alias is a flat namespace that contains only objects that represent the aliases. The
-variables have no child items.
+aliases have no child items.
 
 PowerShell comes with a set of built-in aliases.
 
@@ -179,7 +179,7 @@ The following cmdlets deal with locations:
 - [Pop-Location](xref:Microsoft.PowerShell.Management.Pop-Location): Restores the current working
   location from the top of a specified stack of locations
 
-The object types that represents a working location and a stack of working locations are described
+The object types that represent a working location and a stack of working locations are described
 in [§4.5.5][§4.5.5].
 
 ## 3.3 Items
@@ -203,7 +203,7 @@ The following cmdlets deal with items:
 - [Invoke-Item](xref:Microsoft.PowerShell.Management.Invoke-Item): Performs the default action on
   one or more items
 - [Clear-Item](xref:Microsoft.PowerShell.Management.Clear-Item): Deletes the contents of one or more
-  items, but does not delete the items (see
+  items, but does not delete the items
 - [Remove-Item](xref:Microsoft.PowerShell.Management.Remove-Item): Deletes the specified items
 
 The following cmdlets deal with the content of items:
@@ -299,7 +299,7 @@ The following cmdlets deal with paths:
   path exist or if a path is well formed
 
 Some cmdlets (such as [Add-Content](xref:Microsoft.PowerShell.Management.Add-Content) and
-`Copy-Item` use file filters. A *file filter* is a mechanism for specifying the criteria for
+`Copy-Item`) use file filters. A *file filter* is a mechanism for specifying the criteria for
 selecting from a set of paths.
 
 The object type that represents a resolved path is described in [§4.5.5][§4.5.5]. Paths are often
@@ -514,7 +514,7 @@ increased visibility.
 Variables and aliases are described by objects that contain a number of properties. These properties
 are set and manipulated by two families of cmdlets ([§3.1.5][§3.1.5], [§3.1.1][§3.1.1]). One such property is
 Options, which can be set to ReadOnly or Constant (using the Option parameter). A variable or alias
-marked ReadOnly can be removed, and its properties can changed provided the Force parameter is
+marked ReadOnly can be removed, and its properties can be changed provided the Force parameter is
 specified. However, a variable or alias marked Constant cannot be removed nor have its properties
 changed.
 
@@ -568,7 +568,7 @@ to be a way to resolve which overloaded version to call, if any. For example,
 [array]::Copy($source, 3, $dest, 5L, 4) # both int and long indexes
 ```
 
-Other examples include the type **string** (i.e.; **System.String**), which has numerous overloaded
+Other examples include the type **string** (i.e., **System.String**), which has numerous overloaded
 methods.
 
 Although PowerShell has rules for resolving method calls that do not match an overloaded signature
@@ -640,7 +640,7 @@ to this new method and argument list A.
 ### 3.7.4 Better method
 
 Given an argument list A with a set of argument expressions `{ E~1~, E~2~, ..., E~N~ }` and two
-application methods `M~P~` and `M~Q~` with parameter types `{ P~1~, P~2~, ..., P~N~ }` and
+applicable methods `M~P~` and `M~Q~` with parameter types `{ P~1~, P~2~, ..., P~N~ }` and
 `{ Q~1~, Q~2~, ..., Q~N~ }`, `M~P~` is defined to be a better method than `M~Q~` if the *cumulative
 ranking of conversions* for `M~P~` is better than that for `M~Q~`.
 
@@ -715,7 +715,7 @@ Conversions are ranked in the following manner, from lowest to highest:
   - `double` to `T` where `T` is any integer type or `decimal`
   - `decimal` to `T` where `T` is any integer type
 - Any of the following conversions:
-  - `SByte` to `T` where `T` is `byte`, `uint6`, `UInt32`, or `UInt64`
+  - `SByte` to `T` where `T` is `byte`, `UInt16`, `UInt32`, or `UInt64`
   - `Int16` to `T` where `T` is `UInt16`, `UInt32`, or `UInt64`
   - `int` to `T` where `T` is `UInt32` or `UInt64`
   - `long` to `UInt64`
@@ -724,7 +724,7 @@ Conversions are ranked in the following manner, from lowest to highest:
   - `T` to `string` where `T` is any numeric type
   - `T` to `char` where `T` is any numeric type
   - `string` to `T` where `T` is any numeric type
-- Any of the following conversions, these conversion are considered an assignable conversions:
+- Any of the following conversions, these conversions are considered assignable conversions:
   - `byte` to `T` where `T` is `Int16`, `UInt16`, `int`, `UInt32`, `long`, `UInt64`, `single`,
     `double`, or `decimal`
   - `SByte` to `T` where `T` is `Int16`, `UInt16`, `int`, `UInt32`, `long`, `UInt64`, `single`,
@@ -755,7 +755,7 @@ lookup is performed in such a case is alias, function, cmdlet, and external comm
 
 [§7.1.10][§7.1.10] contains the statement, "A *type-literal* is represented in an implementation by some
 unspecified *underlying type*. As a result, a type name is a synonym for its underlying type."
-Example of types are `int`, `double`, `long[]`, and `Hashtable`.
+Examples of types are `int`, `double`, `long[]`, and `Hashtable`.
 
 Type names are matched as follows: Compare a given type name with the list of built-in *type
 accelerators*, such as int, long, double. If a match is found, that is the type. Otherwise, presume
@@ -897,7 +897,7 @@ A wildcard expression may contain zero or more of the following elements:
 
 > [!NOTE]
 > More information can be found in,
-> [The Open Group Base Specifications: Pattern Matching", IEEE Std 1003.1, 2004 Edition.](http://www.opengroup.org/onlinepubs/000095399/utilities/xcu_chap02.html#tag_02_13_01).
+> [The Open Group Base Specifications: Pattern Matching, IEEE Std 1003.1, 2004 Edition.](http://www.opengroup.org/onlinepubs/000095399/utilities/xcu_chap02.html#tag_02_13_01).
 > However, in PowerShell, the escape character is backtick, not backslash.
 
 ## 3.16 Regular expressions
@@ -929,15 +929,15 @@ A regular expression may contain zero or more of the following elements:
 </tr>
 <tr class="even">
 <td>*</td>
-<td>Matches zero of more occurrences of the preceding element.</td>
+<td>Matches zero or more occurrences of the preceding element.</td>
 </tr>
 <tr class="odd">
 <td>+</td>
-<td>Matches one of more occurrences of the preceding element.</td>
+<td>Matches one or more occurrences of the preceding element.</td>
 </tr>
 <tr class="even">
 <td>?</td>
-<td>Matches zero of one occurrences of the preceding element.</td>
+<td>Matches zero or one occurrence of the preceding element.</td>
 </tr>
 <tr class="odd">
 <td>^</td>
@@ -967,7 +967,7 @@ supported, as follows:
 | `\P{name}` | Matches text not included in the groups and block ranges specified in *name*.                                                                                                                                                      |
 | `\w`       | Matches any word character. Equivalent to the Unicode character categories `[\p{Ll}\p{Lu}\p{Lt}\p{Lo}\p{Nd}\p{Pc}]`. If ECMAScript-compliant behavior is specified with the ECMAScript option, \w is equivalent to `[a-zA-Z_0-9]`. |
 | `\W`       | Matches any non-word character. Equivalent to the Unicode categories `[\^\p{Ll}\p{Lu}\p{Lt}\p{Lo}\p{Nd}\p{Pc}]`.                                                                                                                   |
-| `\s`       | Matches any white space character. Equivalent to the Unicode character categories` [\f\n\r\t\v\x85\p{Z}]`.                                                                                                                         |
+| `\s`       | Matches any white space character. Equivalent to the Unicode character categories `[\f\n\r\t\v\x85\p{Z}]`.                                                                                                                         |
 | `\S`       | Matches any non-white-space character. Equivalent to the Unicode character categories `[\^\f\n\r\t\v\x85\p{Z}]`.                                                                                                                   |
 | `\d`       | Matches any decimal digit. Equivalent to `\p{Nd}` for Unicode and `[0-9]` for non-Unicode behavior.                                                                                                                                |
 | `\D`       | Matches any non-digit. Equivalent to `\P{Nd}` for Unicode and `[\^0-9]` for non-Unicode behavior.                                                                                                                                  |
@@ -976,7 +976,7 @@ Quantifiers available in Microsoft .NET Framework regular expressions are suppor
 
 | Element |                                      Description                                      |
 | ------- | ------------------------------------------------------------------------------------- |
-| `*`     | Specifies zero or more matches; for example, `\w* `or `(abc)*.` Equivalent to `{0,}`. |
+| `*`     | Specifies zero or more matches; for example, `\w*` or `(abc)*`. Equivalent to `{0,}`. |
 | `+`     | Matches repeating instances of the preceding characters.                              |
 | `?`     | Specifies zero or one matches; for example, `\w?` or `(abc)?`. Equivalent to `{0,1}`. |
 | `{n}`   | Specifies exactly *n* matches; for example, `(pizza){2}`.                             |

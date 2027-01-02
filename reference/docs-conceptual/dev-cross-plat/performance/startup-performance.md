@@ -119,7 +119,7 @@ profile.
 
 1. Observe whether the issue occurs.
 
-If the issue persists, then you know problem is an environmental issue outside of the profile.
+If the issue persists, then you know the problem is an environmental issue outside of the profile.
 
 Try running the profile on a different device. If the profile works correctly on another device,
 then you know the issue is specific to your original device.
@@ -164,7 +164,7 @@ troubleshoot them.
 
 First you must define what's _"too long."_ PowerShell is only doing what the scripts tell it to do.
 Check all profile paths. There may be multiple profile scripts being run. Review the code to
-understand it's trying to do.
+understand what it's trying to do.
 
 - Determine where the delay occurs
 
@@ -180,7 +180,7 @@ understand it's trying to do.
 - Reduce dependencies
 
   Reduce the number of modules that need to be loaded to execute your profile. Run `Get-Module`
-  after profile runs to see the modules that were loaded during startup. By default, PowerShell
+  after your profile runs to see the modules that were loaded during startup. By default, PowerShell
   loads the Microsoft.PowerShell.Core and PSReadLine modules. Any additional modules were loaded
   by your profile scripts.
 
@@ -192,7 +192,7 @@ understand it's trying to do.
   In many situations on Windows, your `Documents` folder can be redirected to a network file share
   or to OneDrive. Network file access can be slow, especially if the network is congested or the
   server is under heavy load. Depending on how OneDrive is configured, it can also introduce delays
-  or cause errors during profile exectution.
+  or cause errors during profile execution.
 
   You have a few options to mitigate this problem:
 
@@ -225,24 +225,24 @@ pwsh.exe -noninteractive
 
 If PowerShell starts quickly in non-interactive mode, then the problem is likely caused by
 Certificate Revocation List (CRL) checks. As part of the process of verifying a digital signature,
-The .NET runtime checks the CRL to ensure that the signing certificate is still valid. In a
-disconnected environment, you computer can't access the CRL on internet. The default timeout for CRL
-checks is 15 seconds. This means that every time PowerShell loads a signed module, it can take up to
-15 seconds to timeout.
+the .NET runtime checks the CRL to ensure that the signing certificate is still valid. In a
+disconnected environment, your computer can't access the CRL on the internet. The default timeout
+for CRL checks is 15 seconds. This means that every time PowerShell loads a signed module, it can
+take up to 15 seconds to time out.
 
 There are three possible workarounds for this problem:
 
 - Firewall or proxy exemption
 
   Allowing direct internet access for CRL checking prevents the problem. In an environment where you
-  can control access to the internet access, you can configure your firewall or proxy to allow
+  can control access to the internet, you can configure your firewall or proxy to allow
   access to the CRL Urls. This is the easiest solution with the least impact. The firewall logs
   should show the Url that PowerShell attempted to reach.
 
 - Reduce CRL Timeout
 
-  Reducing the CRL lookup timeout is possible, but doing so risks other lookups to fail, that can't
-  complete in the time specified. For details about how to change the timeout, see
+  Reducing the CRL lookup timeout is possible, but doing so risks the failure of other lookups that
+  can't complete in the time specified. For details about how to change the timeout, see
   [Manage Network Retrieval and Path Validation][06].
 
 - Remove CRL checking
@@ -251,7 +251,7 @@ There are three possible workarounds for this problem:
   [Manage Trusted Publishers][05].
 
   > [!WARNING]
-  > It's possible to disable the CRL check however, it's not recommended. Disabling CRL checking
+  > It's possible to disable the CRL check. However, it's not recommended. Disabling CRL checking
   > prevents you from actually revoking compromised certificates.
 
 ### ERROR: Cannot dot-source this command because it was defined in a different language mode
@@ -272,7 +272,7 @@ command without importing its contents, omit the '.' operator.
 ```
 
 Under application control, PowerShell is running in **ConstrainedLanguage** mode. This error occurs
-when and your profile script is _exempted_ or is _signed_ to run in **FullLanguage** mode. When
+when your profile script is _exempted_ or is _signed_ to run in **FullLanguage** mode. When
 PowerShell is running in **ConstrainedLanguage** mode, it can't dot-source code trusted to run in
 **FullLanguage** mode.
 

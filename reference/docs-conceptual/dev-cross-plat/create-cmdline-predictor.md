@@ -7,7 +7,7 @@ title: How to create a command-line predictor
 
 PSReadLine 2.1.0 introduced the concept of a smart command-line predictor by implementing the
 Predictive IntelliSense feature. PSReadLine 2.2.2 expanded on that feature by adding a plugin model
-that allows you create your own command-line predictors.
+that allows you to create your own command-line predictors.
 
 Predictive IntelliSense enhances tab completion by providing suggestions, on the command line, as
 you type. The prediction suggestion appears as colored text following your cursor. This enables you
@@ -224,7 +224,7 @@ Set-PSReadLineOption -PredictionSource HistoryAndPlugin
 Import-Module .\bin\Debug\net6.0\SamplePredictor.dll
 ```
 
-With the assembly is loaded in the session, you see the text "HELLO WORLD" appear as you type in the
+With the assembly loaded in the session, you see the text "HELLO WORLD" appear as you type in the
 terminal. You can press <kbd>F2</kbd> to switch between the `Inline` view and the `List` view.
 
 For more information about PSReadLine options, see
@@ -243,6 +243,6 @@ CommandPredictor  ICommandPredictor          True {SamplePredictor}
 ```
 
 > [!NOTE]
-> `Get-PSSubsystem` is an experimental cmdlet that was introduced in PowerShell 7.1 You must enable
+> `Get-PSSubsystem` is an experimental cmdlet that was introduced in PowerShell 7.1. You must enable
 > the `PSSubsystemPluginModel` experimental feature to use this cmdlet. For more information, see
 > [Using Experimental Features](../learn/experimental-features.md#pssubsystempluginmodel).

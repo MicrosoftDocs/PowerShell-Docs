@@ -21,7 +21,7 @@ Describes the settings and practices for writing module manifest files.
 ## Long description
 
 A module manifest is a PowerShell data file (`.psd1`) containing a hash table.
-The keys-value pairs in the hash table describe the contents and attributes of
+The key-value pairs in the hash table describe the contents and attributes of
 the module, define the prerequisites, and control how the components are
 processed.
 
@@ -85,7 +85,7 @@ session doesn't meet requirements set in the manifest.
 
 ## Using script code in a module manifest
 
-The values assigned the settings in the manifest file can be expressions that
+The values assigned to the settings in the manifest file can be expressions that
 are evaluated by PowerShell. This allows you to construct paths and
 conditionally assign values based on variables.
 
@@ -150,7 +150,7 @@ The value must be the path to one of the following:
 
 The path should be relative to the module manifest.
 
-If a module manifest has no root file was designated in the **RootModule** key,
+If a module manifest has no root file designated in the **RootModule** key,
 the manifest becomes the primary file for the module, and the module becomes a
 manifest module (ModuleType = Manifest). When **RootModule** is defined, the
 module's type is determined from the file extension used:
@@ -697,7 +697,7 @@ import returns an error.
 > session state.
 
 This manifest declares that it requires a version of the PSReadLine module
-vendored in it's own module folder. When you run `Import-Module` on this
+vendored in its own module folder. When you run `Import-Module` on this
 manifest, PowerShell imports the vendored PSReadLine from the specified path.
 
 ```powershell
@@ -912,7 +912,7 @@ When you import a module, PowerShell runs the `Update-FormatData` cmdlet with
 the specified files. Because formatting files aren't scoped, they affect all
 session states in the session.
 
-For more information on type files, see [about_Format.ps1xml][07]
+For more information on formatting files, see [about_Format.ps1xml][07]
 
 For example, when you import this module, PowerShell loads the formats
 specified in the `Example.ps1xml` file from the `Formats` folder located in the
@@ -1090,7 +1090,7 @@ the list.
 | **Accepts wildcards** | Yes               |
 
 You can specify entries in this setting with wildcards. All matching cmdlets
-in the list of exported cmdlets is exported.
+in the list of exported cmdlets are exported.
 
 > [!TIP]
 > For performance and discoverability, you should always explicitly list the
@@ -1127,7 +1127,7 @@ cmdlets the root module or any nested modules export are available.
 > If you create your module manifest with the `New-ModuleManifest` command and
 > don't specify the **CmdletsToExport** parameter, the created manifest has
 > this setting specified as an empty array. Unless you edit the manifest, no
-> cmdlets from the module is exported.
+> cmdlets from the module are exported.
 
 With **CmdletsToExport** set to only include the `Get-Example` cmdlet, when
 you import this module only the `Get-Example` cmdlet is made available, even
@@ -1169,7 +1169,7 @@ variables to the list.
 | **Accepts wildcards** | Yes               |
 
 You can specify entries in this setting with wildcards. All matching variables
-in the list of exported module members is exported.
+in the list of exported module members are exported.
 
 > [!TIP]
 > For performance and discoverability, you should always explicitly list the
@@ -1197,7 +1197,7 @@ This manifest is functionally identical to not specifying the setting at all.
 > If you create your module manifest with the `New-ModuleManifest` command and
 > don't specify the **VariablesToExport** parameter, the created manifest has
 > this setting specified as `'*'`. Unless you edit the manifest, all variables
-> from the module is exported.
+> from the module are exported.
 
 With **VariablesToExport** set as an empty array, when you import this module
 no variables the root module or any nested modules export are available.
@@ -1406,7 +1406,7 @@ functions in the root module's scope.
 | **Accepts wildcards** | No                             |
 
 When you export a Crescendo manifest to create a new module,
-`Export-CrescendoModule` adds two keys to **PrivateData**
+`Export-CrescendoModule` adds two keys to **PrivateData**:
 
 - **CrescendoGenerated** - timestamp when the module was exported
 - **CrescendoVersion** - the version of Crescendo used to export the module
@@ -1485,7 +1485,7 @@ The **PSData** child property is used for the following scenarios:
 - PowerShell Gallery - When you create a module manifest using
   `New-ModuleManifest` the cmdlet prepopulates the **PSData** hashtable with
   placeholder keys needed when publishing the module to the PowerShell Gallery.
-  For more information on module manifests and the publishing to the PowerShell
+  For more information on module manifests and publishing to the PowerShell
   Gallery, see
   [Package manifest values that impact the PowerShell Gallery UI][03].
 - Crescendo modules - When you export a Crescendo manifest to create a new

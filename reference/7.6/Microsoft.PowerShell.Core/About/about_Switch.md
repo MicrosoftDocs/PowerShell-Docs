@@ -53,8 +53,8 @@ The `<test-expression>` is evaluated in expression mode. If the expression
 returns more than one value, such as an array or other enumerable type, the
 `switch` statement evaluates each enumerated value separately.
 
-The `<result-to-be-matched>` is an expression must resolve to a single value.
-That value is compared to the input value.
+The `<result-to-be-matched>` is an expression that must resolve to a single
+value. That value is compared to the input value.
 
 The value `default` is reserved for the action used when there are no other
 matches.
@@ -210,7 +210,7 @@ switch ( ([datetime]'1 Jan 1970').DayOfWeek ) {
 
 The **DayOfWeek** property of the date object is an enumeration. While
 enumerations can be compared to their numeric or string values, the `switch`
-statement converts the value to a the string representation of the enumeration.
+statement converts the value to the string representation of the enumeration.
 
 ```Output
 The string value matches a Thursday.

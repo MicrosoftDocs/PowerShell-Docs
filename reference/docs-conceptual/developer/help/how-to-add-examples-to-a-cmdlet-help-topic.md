@@ -14,13 +14,13 @@ title: How to add examples to a cmdlet help topic
 
 - Avoid aliases and partial parameter names, even though they work in PowerShell.
 
-- In the example description, explain the rational for the construction of the command. Explain why
+- In the example description, explain the rationale for the construction of the command. Explain why
   you chose particular parameters and values, and how you use variables.
 
 - If the command uses expressions, explain them in detail.
 
 - If the command uses properties and methods of objects, especially properties that don't appear in
-  the default display, use the example as an opportunity tell the user about the object.
+  the default display, use the example as an opportunity to tell the user about the object.
 
 ## Help Views that Display Examples
 
@@ -29,7 +29,7 @@ Examples appear only in the Detailed and Full views of cmdlet Help.
 ## Adding an examples node
 
 The following XML shows how to add an **Examples** node that contains a single **Example** node. Add
-additional example nodes for each examples you want to include in the topic.
+additional example nodes for each example you want to include in the topic.
 
 ```xml
 <command:examples>

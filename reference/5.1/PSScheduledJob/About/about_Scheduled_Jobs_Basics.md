@@ -48,9 +48,9 @@ Id         Name            Triggers        Command       Enabled
 
 ## How to create a job trigger
 
-Job triggers start a scheduled job automatically. A job trigger can be one-time
-or recurring schedule or an event, such as when a user logs on or Windows
-starts. Each job can have zero, one, or multiple job triggers.
+Job triggers start a scheduled job automatically. A job trigger can be a
+one-time or recurring schedule or an event, such as when a user logs on or
+Windows starts. Each job can have zero, one, or multiple job triggers.
 
 To create a job trigger, use the `New-JobTrigger` cmdlet. The following command
 creates a job trigger that starts a job every Monday and Thursday at 5:00 AM.
@@ -62,7 +62,7 @@ $T = New-JobTrigger -Weekly -DaysOfWeek "Monday", "Thursday" -At "5:00 AM"
 
 Job triggers are optional. You can start a scheduled job at any time by adding
 the **RunNow** parameter to your `Register-ScheduledJob` command, or by using
-the `Start-Job` cmdlets.
+the `Start-Job` cmdlet.
 
 ## How to add a job trigger
 
@@ -194,7 +194,7 @@ $JobParms = @{
 Add-JobTrigger @JobParms
 ```
 
-You can also change the job options to an existing scheduled job at any time.
+You can also change the job options of an existing scheduled job at any time.
 The following command uses the `Set-ScheduledJobOption` cmdlet to change the
 value of the **WakeToRun** option of the **ProcessJob** scheduledJob to
 **True**.
@@ -202,7 +202,7 @@ value of the **WakeToRun** option of the **ProcessJob** scheduledJob to
 The `Set` cmdlets in the **PSScheduledJob** module, such as the
 `Set-ScheduledJobOption` cmdlet, don't have **Name** or **Id** parameters. You
 can use the **InputObject** parameter to specify the scheduled job options or
-pipe a scheduled job from `Get-ScheduledJobOption` cmdlet to
+pipe a scheduled job from the `Get-ScheduledJobOption` cmdlet to
 `Set-ScheduledJobOption`.
 
 This example uses the `Get-ScheduledJob` cmdlet to get the ProcessJob. It uses
@@ -289,7 +289,7 @@ cmdlet.
 > module, type `Import-Module PSScheduledJob` or use any scheduled job cmdlet,
 > such as `Get-ScheduledJob`.
 
-This examples gets the results of the newest instance of the
+This example gets the results of the newest instance of the
 **ProcessJob** scheduled job (ID = 51).
 
 ```powershell

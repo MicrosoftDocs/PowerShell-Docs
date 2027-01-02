@@ -9,7 +9,7 @@ PowerShell scripts and functions should be fully documented whenever they're sha
 `Get-Help` cmdlet displays the script and function help topics in the same format as it displays
 help for cmdlets, and all the `Get-Help` parameters work on script and function help topics.
 
-PowerShell scripts can include a help topic about the script and help topics about each functions in
+PowerShell scripts can include a help topic about the script and help topics about each function in
 the script. Functions that are shared independently of scripts can include their own help topics.
 
 This document explains the format and correct placement of the help topics, and it suggests
@@ -40,7 +40,7 @@ You can post your help topics on the internet and then direct `Get-Help` to open
 more information about writing comment-based help topics, see [Supporting Online Help][01].
 
 There is no established method for writing conceptual ("About") topics for scripts and functions.
-However, you can post conceptual topics on the internet list the topics and their URLs in the
+However, you can post conceptual topics on the internet and list the topics and their URLs in the
 Related Links section of a command help topic.
 
 ## Content Considerations for Script and Function Help
@@ -75,7 +75,7 @@ Related Links section of a command help topic.
   script is in the current directory.
 
 - In a function help topic, remind users that the function exists only in the current session and,
-  to use it in other sessions, they need to add it, or add it a PowerShell profile.
+  to use it in other sessions, they need to add it, or add it to a PowerShell profile.
 
 - `Get-Help` displays the help topic for a script or function only when the script file and help
   topic files are saved in the correct locations. Therefore, it's not useful to include instructions
