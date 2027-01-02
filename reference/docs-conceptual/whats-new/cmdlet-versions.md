@@ -649,7 +649,7 @@ This module is only available in Windows PowerShell.
 
 ### PSWorkflow & PSWorkflowUtility
 
-This module is only available in Windows PowerShell.
+These modules are only available in Windows PowerShell.
 
 |          Cmdlet name          |       5.1       | Note |
 | ----------------------------- | --------------- | ---- |

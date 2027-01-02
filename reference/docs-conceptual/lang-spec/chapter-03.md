@@ -937,7 +937,7 @@ A regular expression may contain zero or more of the following elements:
 </tr>
 <tr class="even">
 <td>?</td>
-<td>Matches zero or one occurrences of the preceding element.</td>
+<td>Matches zero or one occurrence of the preceding element.</td>
 </tr>
 <tr class="odd">
 <td>^</td>
