@@ -12,19 +12,19 @@ the **Parallel** parameter in the
 progress of these threads can be a challenge though. Normally, you can monitor the progress of a
 process using [Write-Progress](/powershell/module/Microsoft.PowerShell.Utility/Write-Progress).
 However, since PowerShell uses a separate runspace for each thread when using **Parallel**,
-reporting the progress back to the host isn't as straight forward as normal use of `Write-Progress`.
+reporting the progress back to the host isn't as straightforward as normal use of `Write-Progress`.
 
 ## Using a synced hashtable to track progress
 
 When writing the progress from multiple threads, tracking becomes difficult because when running
-parallel processes in PowerShell, each process has it's own runspace. To get around this, you can
+parallel processes in PowerShell, each process has its own runspace. To get around this, you can
 use a [synchronized hashtable](/dotnet/api/system.collections.hashtable.synchronized). A synced
 hashtable is a thread safe data structure that can be modified by multiple threads simultaneously
 without throwing an error.
 
 ### Set up
 
-One of the downsides to this approach is it takes a, somewhat, complex set up to ensure everything
+One of the downsides to this approach is it takes a somewhat complex setup to ensure everything
 runs without error.
 
 ```powershell
@@ -52,7 +52,7 @@ $dataset = @(
 )
 
 # Create a hashtable for process.
-# Keys should be ID's of the processes
+# Keys should be IDs of the processes
 $origin = @{}
 $dataset | ForEach-Object {$origin.($_.Id) = @{}}
 
@@ -68,7 +68,7 @@ collection, PowerShell throws an error. You must keep the object collection in t
 from the objects being modified. The `Id` key in each hashtable is the identifier for a mock
 process. The `Wait` key simulates the workload of each mock process being tracked.
 
-The `$origin` variable stores a nested hashtable with each key being one of the mock process id's.
+The `$origin` variable stores a nested hashtable with each key being one of the mock process IDs.
 Then, it is used to hydrate the synchronized hashtable stored in the `$sync` variable. The `$sync`
 variable is responsible for reporting the progress back to the parent runspace, which displays the
 progress.
@@ -109,7 +109,7 @@ $job = $dataset | ForEach-Object -ThrottleLimit 3 -AsJob -Parallel {
 
 The mock processes are sent to `ForEach-Object` and started as jobs. The **ThrottleLimit** is set to
 **3** to highlight running multiple processes in a queue. The jobs are stored in the `$job` variable
-and allows us to know when all the processes have finished later on.
+and allow us to know when all the processes have finished later on.
 
 When using the `Using:` statement to reference a parent scope variable in PowerShell, you can't use
 expressions to make it dynamic. For example, if you tried to create the `$process` variable like
@@ -128,8 +128,8 @@ progress of your process may vary.
 
 ### Displaying the progress of multiple processes
 
-Now that the mock processes are running as jobs, we can start to write the processes progress to the
-PowerShell window.
+Now that the mock processes are running as jobs, we can start to write the processes' progress to
+the PowerShell window.
 
 ```powershell
 while($job.State -eq 'Running')
@@ -161,7 +161,7 @@ a synchronized hashtable, it is constantly updated but can still be accessed wit
 errors.
 
 There is a check to ensure that the process being reported is actually running using the
-`IsNullOrEmpty()` method. If the process hasn't been started, the loop won't report on it and move
+`IsNullOrEmpty()` method. If the process hasn't been started, the loop won't report on it and moves
 on to the next until it gets to a process that has been started. If the process is started, the
 hashtable from the current key is used to splat the parameters to `Write-Progress`.
 
@@ -193,7 +193,7 @@ $dataset = @(
 )
 
 # Create a hashtable for process.
-# Keys should be ID's of the processes
+# Keys should be IDs of the processes
 $origin = @{}
 $dataset | ForEach-Object {$origin.($_.Id) = @{}}
 

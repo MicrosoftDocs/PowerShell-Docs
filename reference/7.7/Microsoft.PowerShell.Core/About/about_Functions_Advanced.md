@@ -18,7 +18,7 @@ A cmdlet is a single command that participates in the pipeline semantics of
 PowerShell. This includes binary cmdlets, PowerShell advanced functions, and
 CDXML cmdlets.
 
-Advanced functions allow you create cmdlets that are written as a PowerShell
+Advanced functions allow you to create cmdlets that are written as a PowerShell
 function. Advanced functions make it easier to create cmdlets without having to
 write and compile a binary cmdlet. Binary cmdlets are .NET classes that are
 written in a .NET language such as C#.
@@ -57,7 +57,7 @@ function Send-Greeting
 ```
 
 This function performs the work in the `process` block, which is equivalent to
-the **ProcessingRecord** method used in compiled cmdlets. The `process` block
+the **ProcessRecord** method used in compiled cmdlets. The `process` block
 and the other named blocks are described in
 [about_Functions_Advanced_Methods][01].
 
@@ -72,8 +72,8 @@ Advanced functions differ from compiled cmdlets in the following ways:
 ## PIPELINESTOPTOKEN
 
 Beginning with PowerShell 7.6-preview.4, `$PSCmdlet` includes the
-`PipelineStopToken` property allowing access a [CancellationToken][07] tied to
-the PowerShell stop event source. The token is triggered when the PowerShell
+`PipelineStopToken` property allowing access to a [CancellationToken][07] tied
+to the PowerShell stop event source. The token is triggered when the PowerShell
 pipeline receives a request to stop. Use it with a .NET method that accepts a
 `CancellationToken` overload to exit the method when requested rather than
 waiting until the method returns.

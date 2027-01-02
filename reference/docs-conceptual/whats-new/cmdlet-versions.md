@@ -75,7 +75,7 @@ This is a work in progress. Please help us keep this information fresh.
 
 ### ISE (introduced in 2.0)
 
-This modules is only available in Windows PowerShell.
+This module is only available in Windows PowerShell.
 
 |    Cmdlet name    |       5.1       | Note |
 | ----------------- | --------------- | ---- |
@@ -182,7 +182,7 @@ This modules is only available in Windows PowerShell.
 
 ### Microsoft.PowerShell.LocalAccounts (64-bit only)
 
-This modules is only available in Windows PowerShell.
+This module is only available in Windows PowerShell.
 
 |       Cmdlet name       |       5.1       | Note |
 | ----------------------- | --------------- | ---- |
@@ -300,7 +300,7 @@ This modules is only available in Windows PowerShell.
 ### Microsoft.PowerShell.ODataUtils
 
 
-This modules is only available in Windows PowerShell.
+This module is only available in Windows PowerShell.
 
 |        Cmdlet name        |       5.1       | Note |
 | ------------------------- | --------------- | ---- |
@@ -308,7 +308,7 @@ This modules is only available in Windows PowerShell.
 
 ### Microsoft.PowerShell.Operation.Validation
 
-This modules is only available in Windows PowerShell.
+This module is only available in Windows PowerShell.
 
 |        Cmdlet name         |       5.1       | Note |
 | -------------------------- | --------------- | ---- |
@@ -553,7 +553,7 @@ This modules is only available in Windows PowerShell.
 
 ### PSDesiredStateConfiguration v1.1
 
-This modules is only available from in Windows PowerShell.
+This module is only available in Windows PowerShell.
 
 |           Cmdlet name            |       5.1       | Note |
 | -------------------------------- | --------------- | ---- |
@@ -577,7 +577,7 @@ This modules is only available from in Windows PowerShell.
 
 ### PSDesiredStateConfiguration v2.0.5
 
-This modules is only available from the PowerShell Gallery.
+This module is only available from the PowerShell Gallery.
 
 |    Cmdlet name     |      2.0.5      |     Note     |
 | ------------------ | --------------- | ------------ |
@@ -588,7 +588,7 @@ This modules is only available from the PowerShell Gallery.
 
 ### PSDesiredStateConfiguration v3.x - Preview
 
-This modules is only available from the PowerShell Gallery.
+This module is only available from the PowerShell Gallery.
 
 |       Cmdlet name       |  3.0 (preview)  |     Note     |
 | ----------------------- | --------------- | ------------ |
@@ -626,7 +626,7 @@ This modules is only available from the PowerShell Gallery.
 
 ### PSScheduledJob
 
-This modules is only available in Windows PowerShell.
+This module is only available in Windows PowerShell.
 
 |       Cmdlet name       |       5.1       | Note |
 | ----------------------- | --------------- | ---- |
@@ -649,7 +649,7 @@ This modules is only available in Windows PowerShell.
 
 ### PSWorkflow & PSWorkflowUtility
 
-This modules is only available in Windows PowerShell.
+This module is only available in Windows PowerShell.
 
 |          Cmdlet name          |       5.1       | Note |
 | ----------------------------- | --------------- | ---- |

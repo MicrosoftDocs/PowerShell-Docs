@@ -73,7 +73,7 @@ variable name with an array type enclosed in brackets. For example:
 
 As a result, the `$ia` array can contain only integers.
 
-You can create arrays that are cast to any supported type in the .NET. For
+You can create arrays that are cast to any supported type in .NET. For
 example, the objects that `Get-Process` retrieves to represent processes are of
 the **System.Diagnostics.Process** type. To create a strongly typed array of
 process objects, enter the following command:
@@ -86,7 +86,7 @@ process objects, enter the following command:
 
 The array sub-expression operator creates an array from the statements inside
 it. Whatever the statement inside the operator produces, the operator places it
-in an array. Even if there is zero or one object.
+in an array, even if there is zero or one object.
 
 The syntax of the array operator is as follows:
 
@@ -234,7 +234,7 @@ Also, one common mistake is to assume `$a[0..-2]` refers to all the elements of
 the array, except for the last one. It refers to the first, last, and
 second-to-last elements in the array.
 
-You can use the plus operator (`+`) to combine a ranges with a list of elements
+You can use the plus operator (`+`) to combine a range with a list of elements
 in an array. For example, to display the elements at index positions 0, 2, and
 4 through 6, type:
 
@@ -253,7 +253,7 @@ $a[0,2+4..6]
 
 Also, to list multiple ranges and individual elements you can use the plus
 operator. For example, to list elements zero to two, four to six, and the
-element at eighth positional type:
+element at index position 8, type:
 
 ```powershell
 $a = 0..9
@@ -347,8 +347,8 @@ contained in the array.
 
 - **Count** - This property is the most commonly used property to determine the
   number of items in any collection, not just an array. It's an `[int32]` type
-  value. In Windows PowerShell 5.1 (and older) **Count** alias property for
-  **Length**.
+  value. In Windows PowerShell 5.1 (and older) **Count** is an alias property
+  for **Length**.
 
 - **Length** - This property is an `[int32]` type value. This contains the same
   value as **Count**.
@@ -533,7 +533,7 @@ This method was added in PowerShell v4.
 > the scriptblock is the only parameter. Also, there must not be a space
 > between the method and the opening parenthesis or brace.
 
-The following example shows how use the `ForEach()` method. In this case the
+The following example shows how to use the `ForEach()` method. In this case the
 intent is to generate the square value of the elements in the array.
 
 ```powershell
@@ -592,12 +592,12 @@ Wednesday, June 20, 2018 9:21:57 AM
 
 > [!NOTE]
 > The `ForEach()` method wraps properties into a collection before enumeration.
-> Using `ForEach()` normally returns all items in both array. However, if you
+> Using `ForEach()` normally returns all items in both arrays. However, if you
 > want to access elements of the wrapped collection, you need to use two
 > indices.
 
 Consider the following example where the object `$myObject` has a property with
-single value and a property containing an array of 11 integers.
+a single value and a property containing an array of 11 integers.
 
 ```powershell
 $myObject = [pscustomobject]@{
@@ -618,7 +618,7 @@ PS> $myObject.ForEach('singleValue') # Enumerate the collection object
 Hello
 ```
 
-To access the an element of the array, you need to use two indices.
+To access an element of the array, you need to use two indices.
 
 ```powershell
 PS> $myObject.ForEach('arrayValue').GetType().Name
@@ -634,7 +634,7 @@ PS> $myObject.ForEach('Value')[0][0]
 0
 ```
 
-This is different than using the `ForEach()` method using with a scriptblock to
+This is different than using the `ForEach()` method with a scriptblock to
 access the **Value** property of each object.
 
 ```powershell
@@ -748,7 +748,7 @@ If a `numberToReturn` is provided, it specifies the maximum number of items
 to return.
 
 ```powershell
-# Get the zip files in the current users profile, sorted by LastAccessTime
+# Get the zip files in the current user's profile, sorted by LastAccessTime
 $Zips = dir $Env:USERPROFILE -Recurse '*.zip' | Sort-Object LastAccessTime
 # Get the least accessed file over 100MB
 $Zips.Where({$_.Length -gt 100MB}, 'Default', 1)
@@ -835,7 +835,7 @@ The number of items returned can be limited by passing a value to the
 The `Split` mode splits, or groups collection items into two separate
 collections. Those that pass the scriptblock expression, and those that do not.
 
-If a `numberToReturn` is specified, the first collection, contains the
+If a `numberToReturn` is specified, the first collection contains the
 _passing_ items, not to exceed the value specified.
 
 The remaining objects, even those that _PASS_ the expression filter, are
@@ -970,8 +970,8 @@ faster, especially for large arrays.
 
 ## Arrays of zero or one
 
-Beginning in Windows PowerShell 3.0, a scalar types and collection of zero or
-one objects has the **Count** and **Length** properties. Also, you can use
+Beginning in Windows PowerShell 3.0, scalar types and collections of zero or
+one object have the **Count** and **Length** properties. Also, you can use
 array index notation to access the value of a singleton scalar object. This
 feature helps you to avoid scripting errors that occur when a command that
 expects a collection gets fewer than two items.
@@ -1007,7 +1007,7 @@ When you run a command that could return a collection or a single object, you
 can use array indexing to access the value of the object without having to test
 the **Count** or **Length** properties. However, if the result is a single
 object (singleton), and that object has a **Count** or **Length** property, the
-value of those properties belong to the singleton object and don't represent
+value of those properties belongs to the singleton object and doesn't represent
 the number of items in the collection.
 
 In the following example, the command returns a single string object. The

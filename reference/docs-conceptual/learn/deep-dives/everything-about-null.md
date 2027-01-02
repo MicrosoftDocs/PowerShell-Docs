@@ -96,8 +96,8 @@ False
 
 ### In place of a collection
 
-A collection allows you use an index to access values. If you try to index into a collection that is
-actually `null`, you get this error: `Cannot index into a null array`.
+A collection allows you to use an index to access values. If you try to index into a collection that
+is actually `null`, you get this error: `Cannot index into a null array`.
 
 ```powershell
 PS> $value = $null
@@ -202,7 +202,7 @@ RuleName                              Message
 PSPossibleIncorrectComparisonWithNull $null should be on the left side of equality comparisons.
 ```
 
-Because VS Code uses the PSScriptAnalyser rules too, it also highlights or identifies this as a
+Because VS Code uses the PSScriptAnalyzer rules too, it also highlights or identifies this as a
 problem in your script.
 
 ### Simple if check
@@ -269,7 +269,7 @@ It's little bugs like these that are hard to spot and make me aggressively check
 
 ## $null.Count
 
-If you try to access a property on a `$null` value, that the property is also `$null`. The `Count`
+If you try to access a property on a `$null` value, the property is also `$null`. The `Count`
 property is the exception to this rule.
 
 ```powershell
@@ -411,7 +411,7 @@ At line:1 char:1
 
 ### Function parameters
 
-Using a strongly typed values in function parameters is very common. We generally learn to define
+Using strongly typed values in function parameters is very common. We generally learn to define
 the types of our parameters even if we tend not to define the types of other variables in our
 scripts. You may already have some strongly typed variables in your functions and not even realize
 it.
@@ -469,7 +469,7 @@ if ($null -ne $userList){...}
 
 I much prefer using `if` or `foreach` over using `try/catch`. Don't get me wrong, I still use
 `try/catch` a lot. But if I can test for an error condition or an empty set of results, I can allow
-my exception handling be for true exceptions.
+my exception handling to be for true exceptions.
 
 I also tend to check for `$null` before I index into a value or call methods on an object. These two
 actions fail for a `$null` object so I find it important to validate them first. I already covered
@@ -519,7 +519,7 @@ there's an error, we log it. Then we check to make sure we got a valid result be
 The bug hiding in this code is when `Get-Something` throws an exception and doesn't assign a value
 to `$result`. It fails before the assignment so we don't even assign `$null` to the `$result`
 variable. `$result` still contains the previous valid `$result` from other iterations.
-`Update-Something` to execute multiple times on the same object in this example.
+`Update-Something` executes multiple times on the same object in this example.
 
 I set `$result` to `$null` right inside the `foreach` loop before I use it to mitigate this issue.
 
@@ -575,8 +575,8 @@ If the call to `Get-Something` throws an exception, then my `$null` check finds 
 `Invoke-Something`. Initializing the value inside your function mitigates this issue.
 
 Naming variables is hard and it's common for an author to use the same variable names in multiple
-functions. I know I use `$node`,`$result`,`$data` all the time. So it would be very easy for values
-from different scopes to show up in places where they should not be.
+functions. I know I use `$node`, `$result`, `$data` all the time. So it would be very easy for
+values from different scopes to show up in places where they should not be.
 
 ## Redirect output to $null
 
@@ -611,7 +611,7 @@ You can also use the redirection operator to send output to `$null`.
 New-Item -Type Directory -Path $path > $null
 ```
 
-If you're dealing with command-line executables that output on the different streams. You can
+If you're dealing with command-line executables that output on the different streams, you can
 redirect all output streams to `$null` like this:
 
 ```powershell
